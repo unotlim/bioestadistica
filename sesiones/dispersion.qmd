@@ -1,0 +1,465 @@
+---
+title: "Medidas de Dispersión"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Conceptos y Justificación
+
+---
+
+## ¿Qué es la Dispersión?
+
+::: {.columns}
+
+::: {.column width="40%"}
+
+![](dispersion.png){fig-align="center" width="50%"}
+
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.9em; margin-top: 15px;"}
+
+Del latín *dispersio*, significa la acción de dividir y desparramar desordenadamente.
+
+**¿Por qué es necesaria?**
+La media representa el centro, pero no nos dice qué tan representativa es de cada individuo. Interpretar solo la media implica perder la información contenida en la **variabilidad**.
+
+Las medidas de dispersión cuantifican la distancia de las observaciones respecto al centro.
+
+:::
+
+:::
+
+:::
+
+---
+
+## Estadísticos según Escala
+
+Recordemos que la elección de la medida depende de la naturaleza de la variable:
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+| Escala | Propiedad | Tendencia Central | Dispersión |
+| :--- | :--- | :--- | :--- |
+| **Nominal** | Equivalencia | Moda | - |
+| **Ordinal** | Orden | Mediana | Rango / Cuartiles |
+| **Intervalo** | Unidad cero relativo | Media | Desviación Típica |
+| **Razón** | Unidad cero absoluto | Media | Coeficiente Variación |
+
+:::
+
+---
+
+# 2. Medidas de Variabilidad
+
+---
+
+## Varianza ($S^2$) y Desviación Típica ($S$)
+
+::: {style="font-size: 0.8em;"}
+
+Son las medidas más utilizadas para escalas de intervalo o razón.
+
+* **Varianza ($\sigma^2$):** Es el promedio de los cuadrados de las desviaciones de los datos respecto a su media. Su unidad de medida queda elevada al cuadrado.
+
+$$\sigma^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n}$$
+
+* **Desviación Típica ($\sigma$):** Es la raíz cuadrada de la varianza. Expresa la dispersión en las **mismas unidades** que los datos originales.
+
+$$\sigma = \sqrt{\sigma^2} = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n}}$$
+
+> Si la distribución es simétrica, la desviación típica representa adecuadamente los desvíos superiores e inferiores.
+
+:::
+
+---
+
+## Tabla de Datos de numero de hermanos
+
+| Dicen ellos | Se les asigna | Error resultante | Errores al cuadrado |
+|:---:|:---:|:---:|:---:|
+| 1 | 4 | +3 | 9 |
+| 3 | 4 | +1 | 1 |
+| 4 | 4 | 0 | 0 |
+| 5 | 4 | -1 | 1 |
+| 7 | 4 | -3 | 9 |
+| **Suma** | **20** | **0** | **20** |
+
+---
+
+## Ejemplo de Uso
+
+En un estudio realizado con **cien niños tratados**, se observó la duración de la fiebre con los siguientes parámetros:
+
+* **Media ($\mu$):** 3 días
+* **Desviación típica ($\sigma$):** 1 día
+
+---
+
+## Interpretación de la Muestra
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Los resultados describen el comportamiento del grupo respecto al valor central:
+
+* El **centro** de la muestra se sitúa en los **3 días**.
+
+* Los niños se alejaban de este centro, en promedio, **1 día** (tanto por arriba como por abajo del valor central).
+
+### Análisis de la Dispersión
+
+Para evaluar si la desviación típica es significativa, se utiliza el siguiente criterio:
+
+1.  **Distribución Simétrica:** Al ser un promedio de distancias, existen valores mayores y menores que se equilibran mutuamente.
+
+2.  **Regla del 95%:** En una distribución simétrica, aproximadamente el **95% de los valores** se localizan a una distancia de **dos desviaciones típicas** respecto a la media.
+
+:::
+
+> **Dato clave:** En este ejemplo, el 95% de los casos se encontraría entre 1 y 5 días de fiebre ($3 \pm 2$).
+
+---
+
+## Propiedades de la Desviación Estándar en la Distribución Normal
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Esta lámina ilustra cómo la desviación estándar ($\sigma$) se utiliza para determinar los límites donde se concentra la mayor parte de los valores de una población o muestra que sigue una distribución normal, tomando la media ($\mu$) como punto de partida.
+
+:::
+
+```{r}
+#| label: fig-curva-normal
+#| fig-cap: "Distribución Normal: Proporciones de datos dentro de límites de $\\sigma$."
+#| fig-width: 8
+#| fig-height: 5
+
+library(ggplot2)
+
+# Configuración de parámetros
+mu <- 0
+sigma <- 1
+x <- seq(-4, 4, length.out = 1000)
+y <- dnorm(x, mean = mu, sd = sigma)
+df <- data.frame(x = x, y = y)
+
+# Definir áreas de sombreado
+# 68% (1 SD)
+sh_68 <- rbind(c(-1,0), subset(df, x >= -1 & x <= 1), c(1,0))
+# 95% (2 SD)
+sh_95 <- rbind(c(-2,0), subset(df, x >= -2 & x <= 2), c(2,0))
+# 99.7% (3 SD)
+sh_99 <- rbind(c(-3,0), subset(df, x >= -3 & x <= 3), c(3,0))
+
+# Crear el gráfico
+ggplot(df, aes(x=x, y=y)) +
+  # Sombreado de las áreas (capas de fuera hacia adentro)
+  geom_polygon(data = sh_99, fill="#edf8fb", color=NA) +  # 99.7% (más claro)
+  geom_polygon(data = sh_95, fill="#b3cde3", color=NA) +  # 95%
+  geom_polygon(data = sh_68, fill="#8c96c6", color=NA) +  # 68% (más oscuro)
+  
+  # Línea de la curva
+  geom_line(color="#2c7fb8", size=1.2) +
+  
+  # Línea central de la media
+  geom_vline(xintercept = mu, linetype="dashed", color="darkred", size=0.8) +
+  
+  # Etiquetas de porcentajes
+  annotate("text", x = 0, y = 0.15, label = "68.3%", color = "white", fontface="bold", size=5) +
+  annotate("text", x = 1.5, y = 0.05, label = "95.4%", color = "#2c7fb8", fontface="bold", size=4.5) +
+  annotate("text", x = 2.5, y = 0.015, label = "99.7%", color = "#8856a7", fontface="bold", size=4) +
+  
+  # Flechas indicadoras de SD
+  geom_segment(aes(x = mu, y = 0.41, xend = mu + sigma, yend = 0.41), arrow = arrow(length = unit(0.2, "cm")), color="#8c96c6") +
+  geom_segment(aes(x = mu, y = 0.41, xend = mu - sigma, yend = 0.41), arrow = arrow(length = unit(0.2, "cm")), color="#8c96c6") +
+  
+  annotate("text", x = 0.5, y = 0.42, label = expression(sigma), color="#8c96c6", size=5) +
+  annotate("text", x = -0.5, y = 0.42, label = expression(sigma), color="#8c96c6", size=5) +
+
+  # Configuración de ejes y fondo
+  scale_x_continuous(breaks = c(-3, -2, -1, 0, 1, 2, 3),
+                     labels = c(expression(mu - 3*sigma), expression(mu - 2*sigma), expression(mu - sigma),
+                                expression(mu), expression(mu + sigma), expression(mu + 2*sigma), expression(mu + 3*sigma))) +
+  labs(x = "Límites en Desviaciones Estándar",
+       y = "Densidad") +
+  theme_minimal() +
+  theme(panel.grid = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_text(size = 11, color = "black"),
+        plot.background = element_rect(fill = "white", color = "lightgrey"),
+        plot.margin = margin(10, 10, 10, 10))
+```
+
+---
+
+
+## Coeficiente de Variación (CV)
+
+Es una medida de **dispersión relativa** que permite comparar la variabilidad entre grupos con distintas unidades o medias muy diferentes.
+
+$$CV = \left( \frac{S}{\bar{X}} \right) \times 100$$
+
+* **Interpretación:** Un CV alto indica una gran heterogeneidad en los datos respecto a la media.
+
+---
+
+# 3. Medidas de Forma
+
+---
+
+## Asimetría y Curtosis
+
+Determinan cómo se distribuyen los datos alrededor del centro:
+
+* **Asimetría:** Indica si los datos se agrupan más hacia un lado de la media.
+
+    * *Bowley:* Basado en cuartiles. Si es $>0$ es asimétrica positiva; si es $<0$ es negativa.
+    
+* **Curtosis:** Define qué tan "puntiaguda" o plana es la distribución (Leptocúrtica, Mesocúrtica o Platicúrtica).
+
+---
+
+## Asimetría (Skewness)
+
+La asimetría indica hacia dónde se "inclina" la distribución de los datos respecto a la media.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+library(ggplot2)
+library(gridExtra)
+
+set.seed(123)
+x <- seq(0, 20, length.out = 1000)
+
+# Datos para las tres curvas
+df_neg <- data.frame(x = x, y = dbeta(x/20, 5, 2), tipo = "Negativa (Izquierda)")
+df_sim <- data.frame(x = x, y = dnorm(x, 10, 2), tipo = "Simétrica")
+df_pos <- data.frame(x = x, y = dbeta(x/20, 2, 5), tipo = "Positiva (Derecha)")
+
+df_skew <- rbind(df_neg, df_sim, df_pos)
+
+ggplot(df_skew, aes(x = x, y = y, fill = tipo)) +
+  geom_area(alpha = 0.6, color = "black") +
+  facet_wrap(~tipo) +
+  theme_minimal() +
+  labs(title = "Tipos de Asimetría", x = "Valores", y = "Densidad") +
+  theme(legend.position = "none", axis.text.y = element_blank())
+```
+
+---
+
+## Curtosis (Apuntamiento)
+
+La curtosis mide qué tan "puntiaguda" es la distribución y la concentración de datos en las colas (presencia de valores extremos).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+x_curt <- seq(-5, 5, length.out = 1000)
+df_curt <- data.frame(
+  x = rep(x_curt, 3),
+  y = c(dnorm(x_curt, 0, 0.5), dnorm(x_curt, 0, 1), dnorm(x_curt, 0, 2)),
+  tipo = rep(c("Leptocúrtica (Puntiaguda)", "Mesocúrtica (Normal)", "Platicúrtica (Plana)"), each = 1000)
+)
+
+ggplot(df_curt, aes(x = x, y = y, color = tipo)) +
+  geom_line(size = 1.2) +
+  theme_minimal() +
+  labs(title = "Comparación de Curtosis", x = "Z-Score", y = "Densidad") +
+  scale_color_brewer(palette = "Set1")
+```
+
+---
+
+## Rango Intercuartílico (IQR)
+
+El IQR es una medida de dispersión robusta que se enfoca en el 50% central de los datos, siendo menos sensible a valores atípicos que la desviación típica.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+set.seed(42)
+datos_iqr <- data.frame(valor = rnorm(100, 10, 2))
+
+ggplot(datos_iqr, aes(x = "", y = valor)) +
+  geom_boxplot(fill = "#b3cde3", color = "#2c7fb8", width = 0.5) +
+  coord_flip() +
+  theme_minimal() +
+  labs(title = "Anatomía de un Boxplot (IQR)", x = "", y = "Escala de Valores") +
+  annotate("text", x = 0.7, y = quantile(datos_iqr$valor, 0.25), label = "Q1 (25%)", color = "darkred") +
+  annotate("text", x = 1.3, y = quantile(datos_iqr$valor, 0.50), label = "Mediana (50%)", color = "black", fontface = "bold") +
+  annotate("text", x = 0.7, y = quantile(datos_iqr$valor, 0.75), label = "Q3 (75%)", color = "darkred") +
+  annotate("segment", x = 0.8, xend = 0.8, 
+           y = quantile(datos_iqr$valor, 0.25), yend = quantile(datos_iqr$valor, 0.75), 
+           arrow = arrow(ends = "both", length = unit(0.2, "cm"))) +
+  annotate("text", x = 0.9, y = 10, label = "IQR (Rango Intercuartílico)", size = 4)
+```
+
+---
+
+# 4. Ejercicio y Reflexión
+
+---
+
+## Caso: Comparación de Grupos
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Si tenemos dos grupos de pacientes con la misma media de edad ($\bar{X}=40$), pero el Grupo A tiene una $S=2$ y el Grupo B una $S=15$:
+
+```{ojs}
+//| echo: false
+viewof seleccion_grupo = Inputs.radio(
+  ["Grupo A", "Grupo B"], 
+  { label: "¿Cuál grupo es más homogéneo (datos más cerca de la media)?" }
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+
+```{ojs}
+html`${seleccion_grupo === "Grupo A" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;"><b>¡Correcto!</b> A menor desviación típica, mayor es la concentración de datos en torno a la media.</div>` : 
+  seleccion_grupo === null ? "" : html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;"><b>Incorrecto.</b> El Grupo B tiene mucha más dispersión (15 vs 2).</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+# Práctica de Bioestadística: Medidas de Dispersión
+
+---
+
+::: {.callout-note}
+
+## Ejercicio 1: Análisis de Edad en Pacientes Geriátricos
+
+Los 21 pacientes tenían una edad media (DE) de 82 (8) años.
+
+:::
+
+::: {.callout-note}
+
+## Ejercicio 2: Estadía Hospitalaria
+
+La estadía en el hospital de los siguientes pacientes (en días) fue: 29, 14, 11, 24, 14, 14, 28, 14, 18, 22, 14.
+
+:::
+
+---
+
+## Respuestas
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Interpretación del 95%
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em;">1. Según el Ejercicio 1, ¿entre qué márgenes aproximados cabe esperar que fluctúe la edad del 95% de los pacientes?</p>`
+viewof q1_bio = Inputs.radio(
+  ["Entre 82 y 90 años", "Entre 74 y 90 años", "Entre 66 y 98 años", "Entre 80 y 84 años"], 
+  { value: null }
+)
+
+// Pregunta 2: DE Poblacional vs Muestral
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">2. Utilizando los datos del Ejercicio 2, ¿cuál es el valor de la desviación estándar muestral?</p>`
+viewof q2_bio = Inputs.radio(
+  ["6.0", "6.3", "5.8", "7.1"], 
+  { value: null}
+)
+
+// Pregunta 3: Significado de la DE
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">3. ¿Cómo se interpretan los resultados del Ejercicio 1 respecto al centro y la dispersión?</p>`
+viewof q3_bio = Inputs.radio(
+  ["Es una población joven con poca variabilidad", "Es una población anciana que cubre un amplio margen (66 a 98 años)", "Todos los pacientes se alejan exactamente 16 años de la media", "La media de 82 años indica que no hay dispersión"], 
+  {value: null}
+)
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+
+//| echo: false
+
+// Lógica de respuesta 1: Rango 95%
+html`${q1_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 1...</div>` : 
+  q1_bio === "Entre 66 y 98 años" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - ¡Correcto!</b> El doble de la DE es 16 ($2 \times 8$). Al restarlo y sumarlo a 82, obtenemos 66 y 98.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - Incorrecto.</b> Debes calcular $\bar{x} \pm 2\sigma$ para obtener el intervalo del 95%.</div>`}`
+
+// Lógica de respuesta 2: DE Muestral
+html`${q2_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 2...</div>` : 
+  q2_bio === "6.3" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - ¡Correcto!</b> La desviación estándar muestral para estos datos es 6.3.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - Incorrecto.</b> El valor 6.0 es la desviación poblacional. La muestral requiere el divisor $n-1$.</div>`}`
+
+// Lógica de respuesta 3: Definición DE
+html`${q3_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 3...</div>` : 
+  q3_bio === "Es una población anciana que cubre un amplio margen (66 a 98 años)" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - ¡Correcto!</b> Se trata de una población anciana cuyo desvío típico representa la distancia promedio al centro.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - Incorrecto.</b> Revisa el enunciado: la media de 82 confirma que son ancianos y la DE indica su dispersión.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Reflexión Final
+
+::: {.callout-tip}
+
+Informar una media sin su medida de dispersión es una práctica incompleta en salud. La dispersión nos indica qué tan confiable es ese promedio para predecir el comportamiento de un paciente individual o la estabilidad de un indicador sanitario.
+
+:::

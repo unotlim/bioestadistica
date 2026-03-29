@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: docs  # Indispensable para GitHub Pages
+
+website:
+  title: "Bioestadística"
+  description: "Material docente desarrollado por el Dr. Milton Urrutia"
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Sesión 1"
+        menu:
+          - sesiones/fundamentos.qmd
+          - sesiones/variables.qmd
+          - sesiones/tablas.qmd
+          - sesiones/graficos.qmd
+          - sesiones/demografia.qmd
+      - text: "Sesión 2"
+        menu:
+          - sesiones/frecuencia.qmd
+          - sesiones/resumen.qmd
+          - sesiones/dispersion.qmd
+      - text: "Sesión 3"
+        menu:
+          - sesiones/inferencia.qmd
+          - sesiones/probabilidad.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true

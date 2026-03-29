@@ -1,0 +1,258 @@
+---
+title: "Medidas de Frecuencia"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Construcción de Medidas
+
+---
+
+## Proporciones, Razones y Tasas
+
+::: {style="font-size: 0.85em; margin-top: 20px;"}
+
+En bioestadística, la frecuencia de los eventos de salud se cuantifica mediante tres medidas fundamentales:
+
+* **Proporciones:** Expresan la frecuencia de un evento en relación a la población total susceptible. El denominador **contiene** al numerador.
+* **Razones:** Cociente entre dos números donde el denominador **no contiene** al numerador (uno con la característica y otro sin ella).
+* **Tasas:** Miden la ocurrencia de un evento por unidad de cambio de otra variable (usualmente **tiempo**) en relación a la población en riesgo. El denominador contiene al numerador.
+
+:::
+
+---
+
+# 2. Distribución y Escalas
+
+---
+
+## Requisitos de una Escala
+
+Para que la repartición o distribución de datos sea válida, la escala debe cumplir dos requisitos esenciales:
+
+1.  **Exhaustiva:** El número de clases debe garantizar que **todos** los elementos de la población puedan ser clasificados.
+
+2.  **Excluyente:** No debe existir duda sobre en qué clase incluir cada elemento; cada dato pertenece a **un solo** intervalo.
+
+---
+
+## Intervalos de Clase
+
+Las categorías de las escalas cuantitativas se denominan **intervalos de clase**.
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+### Tipos de Intervalos
+
+* **Cerrados:** Límites definidos para números enteros (ej. [10 – 20]).
+
+* **Abiertos:** Utilizados para variables continuas, donde el límite superior no se incluye (ej. [10 – 20)).
+
+:::
+
+::: {.column width="50%"}
+
+### Conceptos Clave
+
+* **Amplitud (A):** Diferencia entre límite superior e inferior.
+
+* **Marca de Clase:** Punto medio del intervalo que lo representa para cálculos.
+
+:::
+
+:::
+
+---
+
+# 3. Construcción de Escalas Cuantitativas
+
+---
+
+## Procedimiento Estadístico
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Para construir intervalos de igual amplitud, se siguen estos pasos:
+
+1.  **Rango o Recorrido (R):** Diferencia entre el valor máximo y el mínimo ($R = X_{max} - X_{min}$).
+
+2.  **Número de Intervalos (K):** Si no se indica, se usa la **Regla de Sturges**:
+    $$K = 1 + 3,322 \times \log(n)$$
+    Donde $n$ es el número total de datos.
+    
+3.  **Amplitud (A):** Se divide el rango por el número de intervalos ($A = R / K$).
+
+:::
+
+---
+
+## Ejemplo: Pesos de Adolescentes
+
+Se analiza el peso de 20 adolescentes (Rango: 174 - 150 = 24). Con $K \approx 5$, la amplitud es $A = 5$.
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+### Enteros (Cerrados)
+* [150 – 154]
+* [155 – 159]
+* [160 – 164]
+* [165 – 169]
+* [170 – 174]
+
+:::
+
+::: {.column width="50%"}
+
+### Continuos (Abiertos)
+* [150 – 155)
+* [155 – 160)
+* [160 – 165)
+* [165 – 170)
+* [170 – 174]
+
+:::
+
+:::
+
+---
+
+# 4. Tabla de Distribución de Frecuencias
+
+---
+
+## Organización de los Datos
+
+Agrupar datos permite construir tablas que resumen la información:
+
+* **Frecuencia Absoluta ($f$):** Cantidad de veces que aparece un valor.
+* **Frecuencia Acumulada ($F$):** Suma progresiva de las frecuencias absolutas.
+* **Frecuencia Relativa:** Proporción de elementos en una clase ($f/n$).
+* **Frecuencia Porcentual:** Porcentaje de elementos ($f_{relativa} \times 100\%$).
+
+---
+
+## Ejercicio Práctico: Construcción de Tabla de Frecuencias
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+**Instrucciones:** Utilice el siguiente conjunto de datos de peso (lbs) pertenecientes a 20 adolescentes para construir una **Escala Cuantitativa de igual amplitud**. Deberá calcular el Rango (R), definir 5 intervalos de clase (K=5) y determinar la Amplitud (A).
+
+### Datos Brutos (Peso en lbs)
+
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| 160.00 | 170.54 | 166.00 | 150.00 | 160.36 |
+| 160.20 | 156.70 | 151.78 | 158.20 | 163.20 |
+| 154.50 | 152.00 | 174.00 | 165.80 | 155.00 |
+| 154.80 | 170.00 | 165.90 | 155.90 | 156.70 |
+
+:::
+
+---
+
+## Tabla 1: Distribución de frecuencias del peso en adolescentes.
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+| Categoría (Peso en lbs) | Frecuencia Absoluta | Frecuencia Acumulada | Proporción | Porcentaje (%) |
+| :--- | :---: | :---: | :---: | :---: |
+| [150 - 155) | 5 | 5 | 0.25 | 25% |
+| [155 - 160) | 5 | 10 | 0.25 | 25% |
+| [160 - 165) | 4 | 14 | 0.20 | 20% |
+| [165 - 170) | 3 | 17 | 0.15 | 15% |
+| [170 - 174] | 3 | 20 | 0.15 | 15% |
+| **Total** | **20** | **-** | **1.00** | **100%** |
+
+:::
+
+::: {.notes}
+Fuente: Pesos de adolescentes en lbs extraídos de la ficha clínica 
+Nota: El último intervalo es cerrado [170 - 174] para incluir el valor máximo de la serie.
+:::
+
+---
+
+## Ejercicio Interactivo: Cálculo de Frecuencias
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Frecuencia Relativa
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em;">1. Si en un grupo de 20 adolescentes, 5 pesan entre 150-155 lbs, ¿cuál es la frecuencia relativa (proporción)?</p>`
+viewof q1_freq = Inputs.radio(
+  ["0.10", "0.20", "0.25", "5.00"], 
+  { value: null }
+)
+
+// Pregunta 2: Requisitos
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">2. Si un dato puede pertenecer a dos intervalos a la vez, ¿qué requisito de la escala se está violando?</p>`
+viewof q2_freq = Inputs.radio(
+  ["Exhaustividad", "Excluyente", "Amplitud", "Marca de clase"], 
+  { value: null}
+)
+
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px;"}
+
+```{ojs}
+//| echo: false
+
+// Feedback 1
+html`${q1_freq === null ?
+  html`<div style="font-style: italic; color: gray;">Selecciona una respuesta...</div>` : 
+  q1_freq === "0.25" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>¡Correcto!</b> 5 dividido entre 20 es igual a 0.25.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Incorrecto.</b> Divide la frecuencia absoluta (5) por el total (20).</div>`}`
+
+// Feedback 2
+html`${q2_freq === null ?
+  html`<div style="font-style: italic; color: gray; margin-top: 10px;">Selecciona una respuesta...</div>` : 
+  q2_freq === "Excluyente" ?
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-top: 10px;">
+        <b>¡Correcto!</b> Una escala debe ser excluyente para que no haya duda de dónde incluir cada elemento.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-top: 10px;">
+        <b>Incorrecto.</b> Revisa las definiciones de exhaustiva y excluyente.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Reflexión Final
+
+
+::: {.callout-tip}
+
+La correcta construcción de intervalos y el cálculo de frecuencias son el paso previo indispensable para la representación gráfica y el análisis descriptivo en salud pública.
+
+:::

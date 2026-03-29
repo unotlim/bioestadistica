@@ -1,0 +1,216 @@
+---
+title: "Tablas Estadísticas"
+subtitle: "Bioestadística"
+author: "Dr. Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Propósito y Definición
+
+---
+
+## ¿Qué es una Tabla Estadística?
+
+::: {.columns}
+
+::: {.column width="40%"}
+
+![](tabla.png){fig-align="center" width="80%"}
+
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.9em; margin-top: 15px;"}
+
+Es un **arreglo de filas y columnas** que se utiliza para presentar información de forma resumida e inteligible.
+
+**Objetivos principales:**
+
+* Presentar distribuciones de frecuencias de variables cualitativas y cuantitativas.
+* Exponer indicadores como índices y tasas asociados a variables.
+
+:::
+
+:::
+
+:::
+
+---
+
+# 2. Componentes de la Tabla
+
+---
+
+## Estructura Fundamental
+
+Para que una tabla sea técnica y profesional, debe contar con los siguientes elementos:
+
+1.  **Presentación:** Identificación y Título.
+2.  **Cuerpo de la tabla:** Los datos propiamente tal.
+3.  **Fuentes:** Origen de la información.
+4.  **Notas explicativas:** Aclaraciones adicionales.
+
+---
+
+## La Presentación: El Título Perfecto
+
+::: {style="font-size: 0.85em;"}
+
+**Identificación:** Orden consecutivo (Ej: Tabla 1, Tabla 2).
+
+**El Título debe ser:**
+
+* **Completo:** Debe responder a **Qué, Cómo, Dónde y Cuándo**.
+
+* **Conciso:** Escribir lo justo, eliminando artículos o preposiciones innecesarias que no aporten claridad.
+
+> **Ejemplo:** "Tabla 1: Defunciones por Covid-19 según edad y sexo. Chile. 2020".
+
+:::
+
+---
+
+## Anatomía del Cuerpo de la Tabla
+
+
+* **Columna Matriz:** Contiene la variable principal con su escala.
+* **Fila de Encabezamiento:** Describe las distribuciones de frecuencia o medidas de resumen.
+* **Celdas:** Intersección donde se ubican los datos específicos.
+* **Última fila:** Reservada para los totales.
+
+---
+
+# 3. Clasificación y Fuentes
+
+---
+
+## Tipos de Tablas según Variables
+
+Dependiendo del número de variables que se crucen, las tablas se clasifican en:
+
+* **Unidimensional:** Analiza una sola variable.
+* **Bidimensional:** Relaciona dos variables.
+* **Multidimensional:** Cruza más de dos variables simultáneamente.
+
+---
+
+## Origen de los Datos (Fuentes)
+
+Es vital declarar de dónde se extrajo la información:
+
+| Tipo | Descripción | Ejemplos |
+| :--- | :--- | :--- |
+| **Primaria** | Obtenida directamente por el investigador. | Encuestas, Cuestionarios. |
+| **Secundaria** | Documentos ya existentes, independientes del estudio. | Historias Clínicas, Certificados de defunción. |
+
+::: {.notes}
+**Nota Importante:** En la tabla física solo se consignan Fuentes Secundarias. Las primarias se detallan en el método.
+:::
+
+---
+
+# 4. Calidad y Errores Comunes
+
+---
+
+## Evita estos errores frecuentes
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+### En la Presentación
+
+* Cuadros sin identificación.
+* Títulos **telegráficos** (muy cortos/poco claros).
+* Títulos **ampulosos** (demasiado extensos).
+
+:::
+
+::: {.column width="50%"}
+
+### En el Cuerpo y Fuente
+* Errores de cálculo.
+* Mostrar solo porcentajes sin el número absoluto.
+* No citar la fuente secundaria.
+* Consignar "Elaboración propia" como fuente.
+
+:::
+
+:::
+
+---
+
+## Ejercicio Interactivo: Anatomía del Título
+
+Analicemos el siguiente título: *"Distribución de las defunciones por Covid-19 en Chile ocurridas durante el año 2020 clasificadas según sexo y edad"*.
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+viewof check_titulo = Inputs.checkbox(
+  [
+    "Distribución de las", 
+    "Ocurridas", 
+    "Durante el año", 
+    "Clasificadas"
+  ], 
+  { 
+    label: html`<b>Para hacerlo conciso, deberíamos eliminar:</b>`,
+    value: [] 
+  }
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+
+```{ojs}
+//| echo: false
+
+// Feedback 1
+
+html`${check_titulo.length === 4 ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 15px; border-radius: 8px; border: 1px solid #2c7fb8; margin-top: 20px;">
+        <span style="font-size: 1.2em;">✅</span> <b>¡Excelente!</b> El título final sería: <br>
+        <i>"Tabla 1: Defunciones por Covid-19 según edad y sexo. Chile. 2020"</i></div>` : 
+  html`<div style="font-style: italic; color: #666; margin-top: 20px; border-left: 3px solid #ccc; padding-left: 10px;">
+        Selecciona las 4 opciones para limpiar el título según los requerimientos técnicos.</div>`
+}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+
+## Reflexión Final
+
+::: {.callout-tip}
+
+Una buena tabla estadística debe hablar por sí misma, permitiendo que el lector comprenda la realidad del dato sin necesidad de leer todo el informe.
+
+:::
+

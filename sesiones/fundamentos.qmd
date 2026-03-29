@@ -1,0 +1,389 @@
+---
+title: "Conceptos Fundamentales"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Orígenes y Definiciones
+
+---
+
+## Etimología y Origen
+
+::: {.columns}
+
+::: {.column width="40%"}
+![](gottfried.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="60%"}
+::: {style="font-size: 0.9em; margin-top: 15px;"}
+
+Alemán Statistik: Término asociado a Gottfried Achenwall.
+
+Latín status: Significa estado, situación o posición.
+
+Originalmente, la estadística estaba ligada a la recopilación de datos por parte de los Estados para su administración.
+:::
+:::
+
+:::
+
+---
+
+## Definiciones Clave
+
+::: {.columns}
+::: {.column width="50%"}
+### Estadística
+Es la disciplina encargada de recolectar, organizar, presentar, analizar e interpretar datos numéricos para obtener inferencias a partir de ellos.
+:::
+
+::: {.column width="50%"}
+### Bioestadística
+Consiste en la **aplicación de estas técnicas numéricas** para obtener información a partir de datos provenientes de las ciencias biológicas y de la salud.
+:::
+:::
+
+---
+
+# 2. El Método y Clasificación
+
+---
+
+## Las Cuatro Fases del Método Estadístico
+
+
+
+1.  **Recolección** de datos.
+2.  **Organización** de datos.
+3.  **Representación** de resultados.
+4.  **Formulación** de conclusiones.
+
+---
+
+## Ramas Principales de la Estadística
+
+### 📊 Descriptiva o Deductiva
+Resume, describe, analiza y representa un grupo de datos utilizando métodos numéricos y gráficos.
+
+### 📉 Inferencial o Inductiva
+Trabaja con los datos de la estadística descriptiva y se basa en la **probabilidad** para generalizar los resultados de una muestra hacia una población completa.
+
+---
+
+# 3. Glosario y Casos de Estudio
+
+---
+
+## Glosario Esencial (I)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+* **Población (Universo):** Conjunto de individuos o elementos que comparten propiedades comunes.
+* **Muestra:** Es un subconjunto extraído de una población.
+* **Individuo (unidad de observación):** La persona u objeto específico que contiene la información que se desea estudiar.
+* **Variable:** Cualquier característica que varía entre las unidades de observación.
+* **Categorías:** Todas las respuestas posibles de dicha variable. Deben ser **exhaustivas** y **excluyentes**.
+
+:::
+---
+
+## Glosario Esencial (II)
+
+### Dato vs. Información
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+* **Dato:** El valor crudo obtenido de la observación (la "materia prima").
+* **Información:** El resultado de procesar esos datos (no existe información sin datos).
+
+:::
+
+---
+
+## Glosario Esencial (III)
+
+### Parámetro vs. Estadígrafo
+
+| Concepto | Población | Muestra |
+| :--- | :---: | :---: |
+| Función Matemática | **Parámetro** (e.g., Media poblacional $\mu$) | **Estadígrafo** o Estadístico (e.g., Media muestral $\bar{x}$) |
+
+---
+
+## Casos de Estudio: Prueba de Hipótesis
+
+### Estudio de Hipertensión de Smith et al. (1979)
+
+389 pacientes con hipertensión leve divididos en:
+
+* **Grupo Tratamiento:** 193 pacientes
+
+* **Grupo Control:** 196 pacientes
+
+*Objetivo:* Evaluar si el tratamiento previene la progresión a hipertensión severa, complicaciones o eventos graves.
+
+---
+
+# 4. Ejercicios Prácticos e Interactivos
+
+---
+
+## Ejercicio Practico 1: IMC en Universitarios
+
+### Escenario
+
+Se analiza una muestra de 100 estudiantes universitarios con beca de alimentación para evaluar su Índice de Masa Corporal (IMC) a partir del peso y la estatura.
+
+Identifica el elemento correspondiente a cada concepto de la lista interactiva a continuación.
+
+---
+
+## Ejercicio Interactivo: Conceptos de Muestreo
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Individuo
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em;">1. En el estudio de 100 estudiantes con beca, ¿quién es el 'Individuo'?</p>`
+viewof q1_bio = Inputs.radio(
+  ["Los 100 estudiantes", "Cada estudiante universitario con beca", "La beca de alimentación", "El IMC"], 
+  { value: null }
+)
+
+// Pregunta 2: Población vs Muestra
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">2. Si el estudio concluye algo sobre el IMC, ¿a qué grupo se intenta generalizar (Población)?</p>`
+viewof q2_bio = Inputs.radio(
+  ["A los 100 estudiantes seleccionados", "A todos los estudiantes con beca", "A todos los habitantes de la ciudad"], 
+  { value: null}
+)
+
+// Pregunta 3: Variable
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">3. ¿Qué elemento representa la 'Variable' principal en este ejercicio?</p>`
+viewof q3_bio = Inputs.radio(
+  ["El peso y la estatura (IMC)", "El número 100", "La universidad", "El género de los alumnos"], 
+  {value: null}
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Lógica de respuesta 1: Individuo
+html`${q1_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 1...</div>` : 
+  q1_bio === "Cada estudiante universitario con beca" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - ¡Correcto!</b> El individuo o unidad de observación es el ente mínimo que posee la característica.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - Incorrecto.</b> Recuerda que el individuo es la unidad singular de observación.</div>`}`
+
+// Lógica de respuesta 2: Población
+html`${q2_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 2...</div>` : 
+  q2_bio === "A todos los estudiantes con beca" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - ¡Correcto!</b> La población (universo) es el conjunto total que comparte la propiedad de interés.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - Incorrecto.</b> El grupo de 100 es solo la muestra; la población es el conjunto mayor.</div>`}`
+
+// Lógica de respuesta 3: Variable
+html`${q3_bio === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 3...</div>` : 
+  q3_bio === "El peso y la estatura (IMC)" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - ¡Correcto!</b> La variable es la característica que varía (estatura, peso, IMC) entre individuos.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - Incorrecto.</b> El número 100 es un dato constante (tamaño muestral), no la característica medida.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+
+---
+
+## Ejercicio 2: Análisis de Situación (A)
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta A1: Población
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1.1em;">Situación: Un estudio de 300 hogares sobre hijos en edad escolar.</p>`
+html`<p style="margin-bottom: 3px; font-size: 1em;">1. ¿Cuál es la <b>Población</b> objetivo?</p>`
+viewof qA_pop = Inputs.text({
+  placeholder: "Escribe tu respuesta y presiona Enter...", 
+  submit: true
+})
+
+// Pregunta A2: Variable
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">2. ¿Cuál es la <b>Variable de Interés</b> principal?</p>`
+viewof qA_var = Inputs.radio(
+  ["Hijos en edad escolar", "Nombre de la escuela", "Ubicación del hogar", "Edad de los padres"], 
+  { value: null }
+)
+```
+
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Feedback Población A
+html`${qA_pop === "" ? 
+  html`<div style="font-style: italic; color: gray;">Escribe la población y presiona 'Enter'...</div>` : 
+  qA_pop.toLowerCase().includes("hogar") ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Población - ¡Correcto!</b> Son todos los hogares (de donde extrajimos la muestra de 300).</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Población - Casi...</b> Piensa en el conjunto total de unidades (hogares) que estamos estudiando.</div>`}`
+
+// Feedback Variable A
+html`${qA_var === null ? 
+  html`<div style="font-style: italic; color: gray; margin-top: 10px;">Selecciona la variable...</div>` : 
+  qA_var === "Hijos en edad escolar" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Variable - ¡Correcto!</b> El número o presencia de hijos es el dato que recolectamos de cada hogar.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Variable - Incorrecto.</b> Busca el atributo que realmente estamos contando o midiendo en los hogares.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+
+## Ejercicio 2: Análisis de Situación (B)
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta B1: Población
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1.1em;">Situación: Un estudio de 250 pacientes sobre la distancia hacia el hospital.</p>`
+html`<p style="margin-bottom: 3px; font-size: 1em;">1. ¿Cuál es la <b>Población</b> (Universo) de este estudio?</p>`
+viewof qB_pop = Inputs.text({
+  placeholder: "Escribe tu respuesta y presiona Enter...", 
+  submit: true
+})
+
+// Pregunta B2: Variable
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;">2. ¿Cuál es la <b>Variable de Interés</b> que se mide?</p>`
+viewof qB_var = Inputs.radio(
+  ["El Hospital", "Los 250 pacientes", "Distancia (en Km)", "Nombre del paciente"], 
+  { value: null }
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Feedback Población B
+html`${qB_pop === "" ? 
+  html`<div style="font-style: italic; color: gray;">Escribe la población y presiona 'Enter'...</div>` : 
+  qB_pop.toLowerCase().includes("paciente") ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Población - ¡Excelente!</b> Se refiere a todos los pacientes (potenciales o reales) del centro de salud.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Población - Revisa.</b> ¿Sobre quiénes queremos generalizar los resultados de la distancia?</div>`}`
+
+// Feedback Variable B
+html`${qB_var === null ? 
+  html`<div style="font-style: italic; color: gray; margin-top: 10px;">Selecciona la variable...</div>` : 
+  qB_var === "Distancia (en Km)" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Variable - ¡Correcto!</b> La distancia es la característica numérica que varía entre un paciente y otro.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Variable - Incorrecto.</b> El hospital es el lugar y los 250 son la muestra. Busca el atributo medido.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Reflexión Final
+
+::: {.columns}
+
+::: {.column width="40%"}
+![](william.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="60%"}
+::: {style="font-size: 0.9em; margin-top: 15px;"}
+
+::: {.v-center-container}
+
+La medicina es una ciencia de probabilidades y el arte de manejar la incertidumbre.
+
+— Sir William Osler
+
+:::
+
+::: {.notes}
+Esta frase resume por qué estudiamos bioestadística: para cuantificar esa probabilidad y tomar decisiones clínicas informadas a pesar de la incertidumbre.
+:::
+:::
+:::
+
+:::
+
+---

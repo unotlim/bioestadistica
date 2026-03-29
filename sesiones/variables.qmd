@@ -1,0 +1,244 @@
+---
+title: "Variables y Escalas de Medida"
+subtitle: "Bioestadística"
+author: "Dr. Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Definición y Naturaleza
+
+---
+
+## ¿Qué es una Variable?
+
+::: {.columns}
+
+::: {.column width="40%"}
+![](variable.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="60%"}
+::: {style="font-size: 0.85em; margin-top: 15px;"}
+* **Etimología:** Del latín *Variabilis*, que significa que puede **cambiar de aspecto**.
+* **Definición:** Cualquier característica de la población que puede asumir diferentes comportamientos, valores o grados de intensidad entre los individuos.
+* **Clave:** Son variables porque asumen valores diferentes según el objeto o fenómeno que se mida.
+:::
+:::
+
+:::
+
+---
+
+# 2. Clasificación General
+
+---
+
+## Tipos de Variables según su Naturaleza
+
+::: {.columns}
+::: {.column width="50%"}
+### 🏷️ Cualitativas (Categóricas)
+Expresan distintas cualidades, características o modalidades. La medición consiste en una clasificación de **atributos**.
+:::
+
+::: {.column width="50%"}
+### 🔢 Cuantitativas
+Expresan variaciones en **cantidades numéricas**. Se obtienen mediante conteo, registro o instrumentos de medición.
+:::
+:::
+
+---
+
+## Subclasificación Cuantitativa
+
+::: {.columns}
+::: {.column width="50%"}
+### Discretas
+Su escala presenta interrupciones entre valores consecutivos (números finitos).
+:::
+
+::: {.column width="50%"}
+### Continuas
+Puede tomar **cualquier valor** numérico en un intervalo (infinitos valores teóricos).
+:::
+:::
+
+---
+
+# 3. Escalas de Medida
+
+---
+
+## La Jerarquía de las Escalas
+
+Las propiedades son **acumulativas**: para alcanzar una escala superior, se deben cumplir las propiedades de las anteriores.
+
+
+1. **Nominal:** Equivalencia.
+2. **Ordinal:** Orden.
+3. **Intervalo:** Unidad de medida (Cero convencional).
+4. **De Razón:** Unidad con **Cero Absoluto** (ausencia).
+
+---
+
+## Escalas Cualitativas
+
+::: {.columns}
+::: {.column width="50%"}
+### Nominal
+Clasifica en categorías equivalentes y excluyentes. **No admiten orden**.
+**Ejemplos:** Sexo, Ciudad, Color de cabello.
+:::
+
+::: {.column width="50%"}
+### Ordinal
+Categorías que establecen **grados de intensidad** o relación de orden.
+**Ejemplos:** Niveles, Calificación, Nivel socioeconómico.
+:::
+:::
+
+---
+
+## Escalas Cuantitativas
+
+::: {.columns}
+::: {.column width="50%"}
+### Intervalo
+Posee unidad de medida. El **cero es por convención** (no indica ausencia).
+**Ejemplos:** Temperatura °C, Fecha de nacimiento.
+:::
+
+::: {.column width="50%"}
+### De Razón
+Posee **cero absoluto** (indica ausencia total de la característica).
+**Ejemplos:** Peso, Estatura, Salario.
+:::
+:::
+
+---
+
+# 4. Ejercicios Interactivos
+
+---
+
+## Ejercicio: Clasificación Rápida
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Cefalea
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1.1em;">1. La variable «¿tiene cefalea?» (Categorías: nunca, a veces, siempre).</p>`
+viewof q1_var = Inputs.radio(
+  ["Nominal", "Ordinal", "De Razón"], 
+  { value: null }
+)
+
+// Pregunta 2: Cigarrillos
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 1.1em; margin-top: 20px;">2. «Número de cigarrillos que fuma al día».</p>`
+viewof q2_var = Inputs.radio(
+  ["Ordinal", "Intervalo", "De Razón"], 
+  { value: null }
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Feedback 1
+html`${q1_var === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la escala...</div>` : 
+  q1_var === "Ordinal" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>¡Correcto!</b> Existen grados de intensidad (frecuencia).</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Incorrecto.</b> Las categorías tienen un orden lógico.</div>`}`
+
+// Feedback 2
+html`${q2_var === null ? 
+  html`<div style="font-style: italic; color: gray; margin-top: 10px;">Selecciona la escala...</div>` : 
+  q2_var === "De Razón" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>¡Correcto!</b> El cero significa que no fuma (ausencia).</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Incorrecto.</b> Es una variable numérica con cero absoluto.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Caso de Estudio: Parkinson e Idiopatía
+
+Se estudia un grupo de 79 pacientes con Parkinson y un grupo control. Se pregunta la edad y se miden niveles plasmáticos (GSH, ácido úrico), metabolismo de hierro y una encuesta dietética (Likert).
+
+::: {.columns}
+::: {.column width="50%"}
+
+**Cualitativas**
+
+Grupo (Parkinson/Control)
+
+Sexo y Lugar de residencia
+
+Consumo (Likert) 
+:::
+
+::: {.column width="50%"}
+
+**Cuantitativas (Continuas)**
+
+Niveles de GSH, MDA
+
+Metabolismo del hierro
+
+Edad 
+:::
+:::
+
+---
+
+## Reflexión Final
+
+::: {.columns}
+
+::: {.column width="40%"}
+![](galileo.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 1.1em; margin-top: 40px;"}
+
+Mide lo que se pueda medir; y lo que no, hazlo medible.
+
+— Galileo Galilei
+
+:::
+
+:::
+
+:::

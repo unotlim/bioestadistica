@@ -1,0 +1,198 @@
+---
+title: "Conceptos Demografía"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Definición y Alcance
+
+---
+
+## ¿Qué es la Demografía?
+
+::: {.columns}
+
+::: {.column width="40%"}
+
+![](demografia.png){fig-align="center" width="80%"}
+
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Procede del griego y se traduce como **"descripción del pueblo"**. 
+
+La ONU la define como la ciencia que estudia la **población humana** en su:
+
+* Dimensión y estructura.
+* Evolución.
+* Características generales (punto de vista cuantitativo).
+
+Además, analiza los procesos de formación, conservación y desaparición de las poblaciones.
+
+:::
+:::
+
+:::
+
+---
+
+## Métodos de Estudio
+
+Existen dos aproximaciones principales para obtener datos demográficos:
+
+* **Método Estadístico:** El más exacto, basado en datos específicos de **censos**. En Chile, su principal desventaja es que se realizan cada 10 años.
+
+* **Método Compuesto:** Combina técnicas para obtener conclusiones aproximadas.
+
+    * *Ejemplo:* Usar la **matrícula escolar** para estimar migraciones o cantidad de menores en un año.
+
+---
+
+# 2. Aplicaciones y Demografía Descriptiva
+
+---
+
+## Demografía en Salud Pública
+
+Suministra datos críticos para:
+
+1.  **Elaborar Tasas** y otros indicadores de salud.
+
+2.  **Estudios Epidemiológicos:** Requieren conocer la distribución de la población por persona, lugar y tiempo.
+
+3.  **Planificación:** Identificar problemas de salud pública y regiones relegadas económicamente.
+
+4.  **Prevención:** Ayuda a prever consecuencias de pestes, hambrunas o accidentes.
+
+---
+
+## Demografía Descriptiva
+
+Se enfoca en el volumen, distribución geográfica, estructura y desarrollo poblacional. Utiliza **estadísticas demográficas** para analizar:
+
+* **Evolución de la población:** Crecimiento intercensal (Ej: 5,9 millones en 1952 a 17,5 millones en 2017 en Chile).
+
+* **Pirámides de Población:** Gráficos que muestran la estructura por edad y sexo, evidenciando el envejecimiento demográfico a través del tiempo.
+
+
+---
+
+# 3. Fuentes y Tipos de Datos
+
+---
+
+## Fuentes de Datos Demográficos
+
+Al ser una **ciencia empírica**, requiere registros de sucesos en un tiempo y lugar determinados. Las 3 fuentes básicas son:
+
+1.  **Censos:** Recuento de personas y viviendas.
+
+2.  **Estadísticas Vitales:** Registro continuo de hechos biológicos y legales.
+
+3.  **Encuestas Demográficas:** Recolección por muestreo.
+
+---
+
+## Estadísticas Vitales en Chile
+
+Información numérica sobre nacimientos, defunciones, matrimonios, uniones civiles y divorcios.
+
+* **Recolección:** Servicio de Registro Civil e Identificación.
+* **Procesamiento:** INE en colaboración con el MINSAL.
+* **Criterios de Registro:** Puede ser por **Lugar de Residencia** o **Lugar de Ocurrencia** (este último puede dificultar la interpretación geográfica real).
+* **Características:** Universalidad, auspicio oficial, continuidad e instantaneidad.
+
+---
+
+# 4. Indicadores Demográficos Básicos
+
+---
+
+## Los Tres Pilares del Crecimiento
+
+El crecimiento de las poblaciones está determinado por:
+
+::: {style="font-size: 0.8em;"}
+1.  **Fecundidad:** Frecuencia de nacimientos en grupos en edad de procrear (mujeres de 15 a 49 años). 
+    * *Nivel de reemplazo:* 2,1 hijos promedio por mujer.
+2.  **Mortalidad:** Número de defunciones en un área y periodo definido. 
+    * Incluye tasas infantiles, neonatales y esperanza de vida al nacer.
+3.  **Migración:** Movimiento que cruza un límite geográfico con cambio de residencia habitual. Puede ser internacional o interna (rural-urbana).
+:::
+
+---
+
+## Ejercicio Interactivo: Tipos de Datos
+
+Identifica la clasificación de los datos según el vínculo y complejidad.
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Vínculo
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.9em;">1. Si un investigador usa reportes del Registro Civil para su estudio, ¿qué tipo de dato es?</p>`
+viewof q1_dem = Inputs.radio(
+  ["Dato Primario", "Dato Secundario"], 
+  { value: null }
+)
+
+// Pregunta 2: Complejidad
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.9em; margin-top: 20px;">2. Un dato que requiere fuertes supuestos y operaciones matemáticas complejas es:</p>`
+viewof q2_dem = Inputs.radio(
+  ["Dato Directo", "Dato Indirecto"], 
+  { value: null }
+)
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+
+//| echo: false
+
+html`${q1_dem === "Dato Secundario" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; font-size: 0.8em;"><b>Correcto.</b> No hay vínculo directo; los datos fueron obtenidos con otros fines.</div>` : 
+  q1_dem === null ? "" : html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; font-size: 0.8em;"><b>Incorrecto.</b> El dato primario lo recoge el investigador directamente.</div>`}`
+
+html`${q2_dem === "Dato Indirecto" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; font-size: 0.8em; margin-top: 10px;"><b>¡Exacto!</b> Aplicar operaciones matemáticas complejas lo define como indirecto.</div>` : 
+  q2_dem === null ? "" : html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; font-size: 0.8em; margin-top: 10px;"><b>Revisa:</b> El dato directo se recolecta de manera simple.</div>`}`
+
+```
+:::
+
+:::
+
+:::
+
+---
+
+## Reflexión Final
+
+
+::: {.callout-tip}
+
+La demografía no solo nos dice cuántos somos, sino quiénes somos y qué riesgos enfrentamos. Sin sus datos de población y distribución, la bioestadística no tendría el denominador necesario para calcular las tasas que guían la salud pública.
+
+:::

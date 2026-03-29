@@ -1,0 +1,38 @@
+---
+title: "Bioestadística"
+subtitle: "De los datos a la evidencia: Un enfoque práctico"
+listing:
+  contents: sesiones
+  type: grid
+  sort: "title"
+  categories: true
+---
+
+### Acceso a las sesiones
+
+Bienvenidos a las clases de bioestadística
+
+Selecciona una clase para abrir la presentación interactiva:
+
+1.  **[Clase 1: Fundamentos](sesiones/fundamentos.html)**
+2.  **[Clase 2: Tipos de Variables](sesiones/variables.html)**
+3.  **[Clase 3: Tablas](sesiones/tablas.html)**
+4.  **[Clase 4: Gráficos](sesiones/graficos.html)**
+5.  **[Clase 5: Concepto de Demografía](sesiones/demografia.html)**
+6.  **[Clase 6: Medidas de Frecuencia](sesiones/frecuencia.html)**
+7.  **[Clase 7: Medidas de Resumen](sesiones/resumen.html)**
+8.  **[Clase 8: Medidas de Dispersión](sesiones/dispersion.html)**
+9.  **[Clase 9: Inferencia Estadística](sesiones/inferencia.html)**
+10. **[Clase 10: Probabilidad (adicional)](sesiones/probabilidad.html)**
+
+---
+
+**Nota de autoría y herramientas:**
+
+* **R Project**: El código y análisis fueron desarrollados en R Core Team (2025).
+
+* **Apoyo de IA**: Se utilizó **Google Gemini** como herramienta de apoyo para la síntesis de información y propuestas didácticas.
+
+* **Plataforma**: El sitio ha sido construido con **Quarto**. 
+
+---

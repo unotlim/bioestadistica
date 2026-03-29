@@ -1,0 +1,17 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/sesiones/demografia.html",
+      "/sesiones/fundamentos.html",
+      "/sesiones/inferencia.html",
+      "/sesiones/graficos.html",
+      "/sesiones/dispersion.html",
+      "/sesiones/frecuencia.html",
+      "/sesiones/resumen.html",
+      "/sesiones/probabilidad.html",
+      "/sesiones/tablas.html",
+      "/sesiones/variables.html"
+    ]
+  }
+]

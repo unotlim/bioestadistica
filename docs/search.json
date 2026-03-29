@@ -1,0 +1,947 @@
+[
+  {
+    "objectID": "sesiones/variables.html#qué-es-una-variable",
+    "href": "sesiones/variables.html#qué-es-una-variable",
+    "title": "Variables y Escalas de Medida",
+    "section": "¿Qué es una Variable?",
+    "text": "¿Qué es una Variable?\n\n\n\n\n\n\n\n\n\n\nEtimología: Del latín Variabilis, que significa que puede cambiar de aspecto.\nDefinición: Cualquier característica de la población que puede asumir diferentes comportamientos, valores o grados de intensidad entre los individuos.\nClave: Son variables porque asumen valores diferentes según el objeto o fenómeno que se mida."
+  },
+  {
+    "objectID": "sesiones/variables.html#tipos-de-variables-según-su-naturaleza",
+    "href": "sesiones/variables.html#tipos-de-variables-según-su-naturaleza",
+    "title": "Variables y Escalas de Medida",
+    "section": "Tipos de Variables según su Naturaleza",
+    "text": "Tipos de Variables según su Naturaleza\n\n\n🏷️ Cualitativas (Categóricas)\nExpresan distintas cualidades, características o modalidades. La medición consiste en una clasificación de atributos.\n\n🔢 Cuantitativas\nExpresan variaciones en cantidades numéricas. Se obtienen mediante conteo, registro o instrumentos de medición."
+  },
+  {
+    "objectID": "sesiones/variables.html#subclasificación-cuantitativa",
+    "href": "sesiones/variables.html#subclasificación-cuantitativa",
+    "title": "Variables y Escalas de Medida",
+    "section": "Subclasificación Cuantitativa",
+    "text": "Subclasificación Cuantitativa\n\n\nDiscretas\nSu escala presenta interrupciones entre valores consecutivos (números finitos).\n\nContinuas\nPuede tomar cualquier valor numérico en un intervalo (infinitos valores teóricos)."
+  },
+  {
+    "objectID": "sesiones/variables.html#la-jerarquía-de-las-escalas",
+    "href": "sesiones/variables.html#la-jerarquía-de-las-escalas",
+    "title": "Variables y Escalas de Medida",
+    "section": "La Jerarquía de las Escalas",
+    "text": "La Jerarquía de las Escalas\nLas propiedades son acumulativas: para alcanzar una escala superior, se deben cumplir las propiedades de las anteriores.\n\nNominal: Equivalencia.\nOrdinal: Orden.\nIntervalo: Unidad de medida (Cero convencional).\nDe Razón: Unidad con Cero Absoluto (ausencia)."
+  },
+  {
+    "objectID": "sesiones/variables.html#escalas-cualitativas",
+    "href": "sesiones/variables.html#escalas-cualitativas",
+    "title": "Variables y Escalas de Medida",
+    "section": "Escalas Cualitativas",
+    "text": "Escalas Cualitativas\n\n\nNominal\nClasifica en categorías equivalentes y excluyentes. No admiten orden. Ejemplos: Sexo, Ciudad, Color de cabello.\n\nOrdinal\nCategorías que establecen grados de intensidad o relación de orden. Ejemplos: Niveles, Calificación, Nivel socioeconómico."
+  },
+  {
+    "objectID": "sesiones/variables.html#escalas-cuantitativas",
+    "href": "sesiones/variables.html#escalas-cuantitativas",
+    "title": "Variables y Escalas de Medida",
+    "section": "Escalas Cuantitativas",
+    "text": "Escalas Cuantitativas\n\n\nIntervalo\nPosee unidad de medida. El cero es por convención (no indica ausencia). Ejemplos: Temperatura °C, Fecha de nacimiento.\n\nDe Razón\nPosee cero absoluto (indica ausencia total de la característica). Ejemplos: Peso, Estatura, Salario."
+  },
+  {
+    "objectID": "sesiones/variables.html#ejercicio-clasificación-rápida",
+    "href": "sesiones/variables.html#ejercicio-clasificación-rápida",
+    "title": "Variables y Escalas de Medida",
+    "section": "Ejercicio: Clasificación Rápida",
+    "text": "Ejercicio: Clasificación Rápida\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1.1em;\"&gt;1. La variable «¿tiene cefalea?» (Categorías: nunca, a veces, siempre).&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_var = Inputs.radio(\n  [\"Nominal\", \"Ordinal\", \"De Razón\"], \n  { value: null }\n)\n\n// Pregunta 2: Cigarrillos\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1.1em; margin-top: 20px;\"&gt;2. «Número de cigarrillos que fuma al día».&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_var = Inputs.radio(\n  [\"Ordinal\", \"Intervalo\", \"De Razón\"], \n  { value: null }\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_var === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la escala...&lt;/div&gt;` : \n  q1_var === \"Ordinal\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;¡Correcto!&lt;/b&gt; Existen grados de intensidad (frecuencia).&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Incorrecto.&lt;/b&gt; Las categorías tienen un orden lógico.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_var === null ? \n  html`&lt;div style=\"font-style: italic; color: gray; margin-top: 10px;\"&gt;Selecciona la escala...&lt;/div&gt;` : \n  q2_var === \"De Razón\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;¡Correcto!&lt;/b&gt; El cero significa que no fuma (ausencia).&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Incorrecto.&lt;/b&gt; Es una variable numérica con cero absoluto.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/variables.html#caso-de-estudio-parkinson-e-idiopatía",
+    "href": "sesiones/variables.html#caso-de-estudio-parkinson-e-idiopatía",
+    "title": "Variables y Escalas de Medida",
+    "section": "Caso de Estudio: Parkinson e Idiopatía",
+    "text": "Caso de Estudio: Parkinson e Idiopatía\nSe estudia un grupo de 79 pacientes con Parkinson y un grupo control. Se pregunta la edad y se miden niveles plasmáticos (GSH, ácido úrico), metabolismo de hierro y una encuesta dietética (Likert).\n\n\nCualitativas\nGrupo (Parkinson/Control)\nSexo y Lugar de residencia\nConsumo (Likert)\n\nCuantitativas (Continuas)\nNiveles de GSH, MDA\nMetabolismo del hierro\nEdad"
+  },
+  {
+    "objectID": "sesiones/variables.html#reflexión-final",
+    "href": "sesiones/variables.html#reflexión-final",
+    "title": "Variables y Escalas de Medida",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\n\n\n\nMide lo que se pueda medir; y lo que no, hazlo medible.\n— Galileo Galilei"
+  },
+  {
+    "objectID": "sesiones/resumen.html#el-concepto-de-medida",
+    "href": "sesiones/resumen.html#el-concepto-de-medida",
+    "title": "Medidas de Resumen y Posición",
+    "section": "El Concepto de Medida",
+    "text": "El Concepto de Medida\n\n\n\n\n\n\n\n\n\nDel latín metīri, significa la acción de determinar la magnitud de algo.\nEn bioestadística, utilizamos medidas para resumir un conjunto de datos en un solo valor que represente el centro de la distribución o su dispersión.\nEscalas de medida involucradas:\n\nNominal y Ordinal.\nIntervalo y De razón."
+  },
+  {
+    "objectID": "sesiones/resumen.html#la-moda-mo",
+    "href": "sesiones/resumen.html#la-moda-mo",
+    "title": "Medidas de Resumen y Posición",
+    "section": "La Moda (Mo)",
+    "text": "La Moda (Mo)\n\nEs la categoría o valor que más se repite (frecuencia más alta).\n\nEscala Nominal: Es el parámetro más relevante.\nClase Modal: Cuando los datos están agrupados, es el intervalo con mayor frecuencia.\nPropiedades: Puede haber más de una moda (bimodal, multimodal) o ninguna si todos los valores son distintos.\n\n\nEjemplo: “Los tumores de estadio II fueron los más frecuentes (55,5%)”."
+  },
+  {
+    "objectID": "sesiones/resumen.html#la-mediana-me",
+    "href": "sesiones/resumen.html#la-mediana-me",
+    "title": "Medidas de Resumen y Posición",
+    "section": "La Mediana (Me)",
+    "text": "La Mediana (Me)\n\nEs el valor que divide a un conjunto de datos ordenados en dos partes iguales (50% superior y 50% inferior).\n\nCálculo: * Si \\(n\\) es impar: Es el valor central.\n\nSi \\(n\\) es par: Es el promedio de los dos valores centrales.\n\nVentaja: No se ve afectada por valores extremos (es una medida “robusta”)."
+  },
+  {
+    "objectID": "sesiones/resumen.html#la-media-aritmética-barx",
+    "href": "sesiones/resumen.html#la-media-aritmética-barx",
+    "title": "Medidas de Resumen y Posición",
+    "section": "La Media Aritmética (\\(\\bar{X}\\))",
+    "text": "La Media Aritmética (\\(\\bar{X}\\))\n\nEs el centro de gravedad de la distribución. Se obtiene sumando todos los valores y dividiendo por el total de observaciones (\\(n\\)).\n\\[\\bar{X} = \\frac{\\sum_{i=1}^{n} X_i}{n}\\]\nConsideraciones críticas:\n\nSolo se utiliza en escalas de intervalo o razón.\nEs muy sensible a valores extremos (outliers), los cuales pueden desplazar la media y dar una falsa impresión del centro de los datos."
+  },
+  {
+    "objectID": "sesiones/resumen.html#cuartiles-y-percentiles",
+    "href": "sesiones/resumen.html#cuartiles-y-percentiles",
+    "title": "Medidas de Resumen y Posición",
+    "section": "Cuartiles y Percentiles",
+    "text": "Cuartiles y Percentiles\n\nDividen la serie de datos ordenados en partes porcentuales específicas:\n\nCuartiles (Q): Dividen la muestra en 4 partes de 25% cada una.\n\n\\(Q_1\\): Percentil 25.\n\\(Q_2\\): Percentil 50 (igual a la Mediana).\n\\(Q_3\\): Percentil 75.\n\nPercentiles (P): Dividen la muestra en 100 partes iguales. Son fundamentales para evaluar el crecimiento (tablas de peso/talla)."
+  },
+  {
+    "objectID": "sesiones/resumen.html#caso-estadía-hospitalaria",
+    "href": "sesiones/resumen.html#caso-estadía-hospitalaria",
+    "title": "Medidas de Resumen y Posición",
+    "section": "Caso: Estadía Hospitalaria",
+    "text": "Caso: Estadía Hospitalaria\nSe registra la estadía (en días) de 11 pacientes:\n29, 14, 11, 24, 14, 14, 28, 14, 18, 22, 14\n\n\n\n\nviewof input_mediana = Inputs.number({label: \"1. Calcule la Mediana (datos ordenados):\", placeholder: \"Escriba el valor...\"})\n\nviewof input_media = Inputs.number({label: \"2. Calcule la Media (promedio):\", step: 0.1})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${input_mediana === 14 ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;&lt;b&gt;¡Correcto!&lt;/b&gt; El valor central es 14.&lt;/div&gt;` : \n  input_mediana === null ? \"\" : html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;Revisa el orden de los datos.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${input_media === 18.4 ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-top: 10px;\"&gt;&lt;b&gt;¡Correcto!&lt;/b&gt; La suma es 203, dividido por 11.&lt;/div&gt;` : \n  input_media === null ? \"\" : html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-top: 10px;\"&gt;La suma total es 203.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/resumen.html#qué-medida-utilizar",
+    "href": "sesiones/resumen.html#qué-medida-utilizar",
+    "title": "Medidas de Resumen y Posición",
+    "section": "¿Qué medida utilizar?",
+    "text": "¿Qué medida utilizar?\nDistribución Simétrica: La Media, Mediana y Moda coinciden. Se prefiere la Media.\nDistribución Asimétrica: La Media se aleja hacia la “cola” del gráfico. Se prefiere la Mediana para representar el centro de los datos."
+  },
+  {
+    "objectID": "sesiones/resumen.html#reflexión-final",
+    "href": "sesiones/resumen.html#reflexión-final",
+    "title": "Medidas de Resumen y Posición",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nDeterminar la magnitud de un fenómeno de salud requiere elegir el estadístico que mejor represente la realidad. Una media sin considerar la dispersión o los valores extremos puede conducir a interpretaciones erróneas en la gestión clínica."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#población-y-muestra",
+    "href": "sesiones/inferencia.html#población-y-muestra",
+    "title": "Estadística Inferencial",
+    "section": "Población y Muestra",
+    "text": "Población y Muestra\nEn epidemiología, la población se caracteriza por poseer determinadas propiedades sociodemográficas y clínicas.\n\n\n\n\nPoblación: Hace referencia a todas las unidades en estudio. Puede ser finita o infinita.\nEl Problema: Medir el valor verdadero de un parámetro en toda la población no es práctico.\nLa Solución: Medir el valor observado (estadígrafo) en una muestra."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#el-proceso-de-muestreo",
+    "href": "sesiones/inferencia.html#el-proceso-de-muestreo",
+    "title": "Estadística Inferencial",
+    "section": "El Proceso de Muestreo",
+    "text": "El Proceso de Muestreo\nPara obtener resultados válidos, debemos seguir una ruta lógica en la selección de los sujetos:\n\n\nDefinir Población Objetivo-Blanco (Universo): Características clínicas y sociodemográficas.\nIdentificar la Población Accesible: Definición desde el marco geográfico y temporal.\nDeterminar Técnica de Selección: ¿Cómo elegiremos a los sujetos?\nEstimar el Tamaño de la Muestra: ¿A cuántos necesitamos?"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#características-fundamentales",
+    "href": "sesiones/inferencia.html#características-fundamentales",
+    "title": "Estadística Inferencial",
+    "section": "Características Fundamentales",
+    "text": "Características Fundamentales\nEl muestreo probabilístico es el estándar de oro para la representatividad:\n\n\nProbabilidad Estimada: Se conoce de antemano la posibilidad de selección.\nAleatoriedad: Cada unidad tiene la misma probabilidad definida de ser seleccionada.\nIndependencia: La elección de una unidad no influye en las demás.\nRepresentatividad: Es representativo de la población por definición."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#tipos-de-muestreo-probabilístico-i",
+    "href": "sesiones/inferencia.html#tipos-de-muestreo-probabilístico-i",
+    "title": "Estadística Inferencial",
+    "section": "Tipos de Muestreo Probabilístico (I)",
+    "text": "Tipos de Muestreo Probabilístico (I)\n\nAleatorio Simple\nSorteo aleatorio de sujetos o individuos de una lista completa.\nAleatorio Sistemático\nSe selecciona el primer sujeto de forma aleatoria y los demás mediante un coeficiente de elevación (\\(k = N/n\\))."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#tipos-de-muestreo-probabilístico-ii",
+    "href": "sesiones/inferencia.html#tipos-de-muestreo-probabilístico-ii",
+    "title": "Estadística Inferencial",
+    "section": "Tipos de Muestreo Probabilístico (II)",
+    "text": "Tipos de Muestreo Probabilístico (II)\n\nAleatorio Estratificado\nDivide la población en subgrupos (estratos) para balancear la muestra (ej. por sexo o edad).\nCluster o Conglomerado\nLa unidad de análisis son grupos (hospitales, colegios). Son excluyentes y pueden ser polietápicos."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#limitaciones-y-tipos",
+    "href": "sesiones/inferencia.html#limitaciones-y-tipos",
+    "title": "Estadística Inferencial",
+    "section": "Limitaciones y Tipos",
+    "text": "Limitaciones y Tipos\nEn este método, la probabilidad de ser elegido no es igual para todos los sujetos.\n\n\nConsecutivo: Se reclutan todos los sujetos que cumplen criterios en un tiempo dado.\nPor Conveniencia: Sujetos fácilmente accesibles (ej. voluntarios).\nPor Cuotas: Similar al estratificado, pero la selección final no es aleatoria.\n\n\n\nNota: Estos métodos tienen un mayor riesgo de sesgo de selección."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#la-distribución-normal",
+    "href": "sesiones/inferencia.html#la-distribución-normal",
+    "title": "Estadística Inferencial",
+    "section": "La Distribución Normal",
+    "text": "La Distribución Normal\nEs simétrica en torno a su media, donde la media, mediana y moda son iguales."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#qué-es-un-intervalo-de-confianza-ic",
+    "href": "sesiones/inferencia.html#qué-es-un-intervalo-de-confianza-ic",
+    "title": "Estadística Inferencial",
+    "section": "¿Qué es un Intervalo de Confianza (IC)?",
+    "text": "¿Qué es un Intervalo de Confianza (IC)?\n\n\n\nDefinición y Función [2, 3, 4]\n\nDa un rango de valores posibles para el parámetro de interés.\nRefleja la incertidumbre originada por el proceso de aleatorización.\nPermite estimar el valor real (inaccesible) de la población a partir de la muestra.\nSe basa en el Teorema Central del Límite.\n\nFórmula (al 95%)\n\\[IC_{95\\%} = m \\pm 1,96 \\frac{s}{\\sqrt{n}}\\]"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#interpretación-del-nivel-1---alpha-4-7",
+    "href": "sesiones/inferencia.html#interpretación-del-nivel-1---alpha-4-7",
+    "title": "Estadística Inferencial",
+    "section": "Interpretación del Nivel (1 - \\(\\alpha\\)) [4, 7]",
+    "text": "Interpretación del Nivel (1 - \\(\\alpha\\)) [4, 7]\nEl concepto de “Tasa de Éxito”\n\nNo es la probabilidad de que este intervalo específico contenga el valor. Es la confianza en el método.\n\nFrecuentismo: Si repitiéramos el muestreo 100 veces, aproximadamente 95 intervalos contendrían a \\(\\mu\\).\nPrecisión vs. Confianza: * \\(\\uparrow\\) Confianza (99%) = \\(\\uparrow\\) Amplitud del IC.\n\n\\(\\uparrow\\) Tamaño muestral (\\(n\\)) = \\(\\downarrow\\) Amplitud del IC."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#evaluación-intervalos-de-confianza-7",
+    "href": "sesiones/inferencia.html#evaluación-intervalos-de-confianza-7",
+    "title": "Estadística Inferencial",
+    "section": "Evaluación: Intervalos de Confianza [7]",
+    "text": "Evaluación: Intervalos de Confianza [7]\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.85em;\"&gt;1. Según el ejercicio, ¿cuál es la interpretación correcta del IC 95% (160, 210) mg/dL?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_ic = Inputs.radio(\n  [\n    \"El 95% de los estudiantes tienen entre 160 y 210 mg/dL\", \n    \"Estamos 95% seguros de que el intervalo contiene la media poblacional\", \n    \"Hay un 95% de probabilidad de que la próxima media sea igual\", \n    \"El intervalo muestra la distribución de la muestra\"\n  ], \n  { value: null }\n)\n\n// Pregunta 2: El rol del Nivel de Confianza\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.85em; margin-top: 20px;\"&gt;2. Si aumentamos la confianza al 99% con los mismos datos, ¿qué sucede con el intervalo?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_ic = Inputs.radio(\n  [\"Se vuelve más estrecho\", \"Se mantiene igual\", \"Se vuelve más ancho\", \"La media se desplaza\"], \n  { value: null}\n)\n\n// Pregunta 3: Error conceptual común\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.85em; margin-top: 20px;\"&gt;3. ¿Qué representa el valor 1,96 en la fórmula del IC al 95%?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q3_ic = Inputs.radio(\n  [\"La desviación estándar de la muestra\", \"El error estándar\", \"El valor crítico Z para esa confianza\", \"El tamaño de la muestra\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_ic === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1_ic === \"Estamos 95% seguros de que el intervalo contiene la media poblacional\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; El IC estima el parámetro poblacional (μ), no la distribución de individuos.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Recuerda: el IC no describe registros individuales ni probabilidades de futuras muestras.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_ic === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2_ic === \"Se vuelve más ancho\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; A mayor nivel de confianza, necesitamos un rango más amplio para asegurar que \"atrapamos\" la media.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; Para estar \"más seguros\", el margen de error debe aumentar.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q3_ic === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3_ic === \"El valor crítico Z para esa confianza\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; 1,96 es el valor de la distribución normal que deja 2.5% en cada cola.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; El 1,96 multiplica al error estándar para definir el margen de error.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#interpretación-clínica-de-un-ic-2",
+    "href": "sesiones/inferencia.html#interpretación-clínica-de-un-ic-2",
+    "title": "Estadística Inferencial",
+    "section": "Interpretación Clínica de un IC [2]",
+    "text": "Interpretación Clínica de un IC [2]\n\nSupongamos que queremos comparar el efecto de un nuevo fármaco broncodilatador con el del tratamiento actual, para lo cual medimos la diferencia de efecto de los dos sobre las pruebas de función respiratoria, asumiendo como clínicamente importantes diferencias del efecto superiores al 10%.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\nSe asume que una diferencia clínicamente importante debe ser superior al 10%.\n\n\n\n\n\nA continuación se evalúa la relación entre el IC y el umbral del 10%:\n\nEstudio A: Sin significación estadística (el IC incluye el valor nulo) ni importancia clínica (el IC no alcanza el 10%).\nEstudio B: No es estadísticamente significativo (cruza el cero), pero el extremo superior del IC supera el 10%, sugiriendo que podría ser clínicamente importante en una muestra mayor.\nEstudio C: Alcanza significación estadística (no toca el cero), pero su impacto clínico es mínimo (todo el IC está por debajo del umbral del 10%).\nEstudio D: El escenario ideal. Es tanto estadísticamente significativo como clínicamente importante (todo el IC está por encima del 10%)."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#resumen-de-interpretación",
+    "href": "sesiones/inferencia.html#resumen-de-interpretación",
+    "title": "Estadística Inferencial",
+    "section": "Resumen de Interpretación",
+    "text": "Resumen de Interpretación\n\n\n\n\n\n\n\n\n\n\nEstudio\nSig. Estadística\nImportancia Clínica\nConclusión Terapéutica\n\n\n\n\nA\nNo\nNo\nFármaco ineficaz.\n\n\nB\nNo\nPotencial\nEstudio inconcluyente (falta potencia).\n\n\nC\nSí\nNo\nEfecto real, pero irrelevante para el paciente.\n\n\nD\nSí\nSí\nFármaco recomendado."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#reducción-absoluta-de-riesgo-rar-1",
+    "href": "sesiones/inferencia.html#reducción-absoluta-de-riesgo-rar-1",
+    "title": "Estadística Inferencial",
+    "section": "Reducción Absoluta de Riesgo (RAR) [1]",
+    "text": "Reducción Absoluta de Riesgo (RAR) [1]\n\nEjemplo 2: Comparación de una Droga A vs Droga B en la prevención de eventos, mediante una tabla de contingencia de 2x2.\n\n\n\n\nTabla de Contingencia\n\n\n\nTratamiento\nSí (Evento)\nNo (Evento)\nTotal\n\n\n\n\nDroga A\n10\n250\n260\n\n\nDroga B\n42\n480\n522\n\n\nTotal\n52\n730\n782\n\n\n\n\nFórmula del IC para RAR\n\\[IC_{95\\%} = \\text{RAR} \\pm 1,96 \\times \\sqrt{\\frac{p_1(1-p_1)}{n_1} + \\frac{p_2(1-p_2)}{n_2}}\\]\n\n\n\nCálculos y Resultados\n\n\n\n\n\n\nEstimador Puntual\n\n\n\\[RAR = \\frac{42}{522} - \\frac{10}{260} = 0,080 - 0,038\\] RAR = 0,042 (4,2%)\n\n\n\n\nInterpretación Final\n\nIC 95%: 0,9% a 7,5%\n\n\nComo el intervalo no incluye el 0 (valor nulo), existe una diferencia estadísticamente significativa a favor de la Droga A."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#verificación-de-parámetros-r",
+    "href": "sesiones/inferencia.html#verificación-de-parámetros-r",
+    "title": "Estadística Inferencial",
+    "section": "Verificación de Parámetros (R)",
+    "text": "Verificación de Parámetros (R)\n\n# Datos de la tabla\ne1 &lt;- 10; n1 &lt;- 260  # Droga A\ne2 &lt;- 42; n2 &lt;- 522  # Droga B\n\n# Proporciones\np1 &lt;- e1/n1\np2 &lt;- e2/n2\n\n# RAR e IC\nrar &lt;- p2 - p1\nee &lt;- sqrt((p1*(1-p1)/n1) + (p2*(1-p2)/n2))\nic_inf &lt;- (rar - 1.96 * ee) * 100\nic_sup &lt;- (rar + 1.96 * ee) * 100\n\ncat(\"RAR:\", round(rar*100, 1), \"%\\n\")\n\nRAR: 4.2 %\n\ncat(\"IC 95%:\", round(ic_inf, 1), \"% a\", round(ic_sup, 1), \"%\")\n\nIC 95%: 0.9 % a 7.5 %"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#interpretación-del-rar-el-umbral-clínico-1",
+    "href": "sesiones/inferencia.html#interpretación-del-rar-el-umbral-clínico-1",
+    "title": "Estadística Inferencial",
+    "section": "Interpretación del RAR: El Umbral Clínico [1]",
+    "text": "Interpretación del RAR: El Umbral Clínico [1]\n\n\n\nAnálisis del Caso\nEstudio hipotético con beneficio estadístico significativo (\\(p &lt; 0,05\\)):\n\nRAR observado: 4,2%\nIC 95%: [0,9% a 7,5%]\nUmbral de recomendación: 3,0% (Beneficio mínimo necesario).\n\nConclusión:\nAunque el efecto es real (el IC no toca el 0%), el límite inferior (0,9%) cae por debajo del umbral terapéutico.\nNo se recomienda la terapia con total seguridad."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#ausencia-de-significancia-estadística",
+    "href": "sesiones/inferencia.html#ausencia-de-significancia-estadística",
+    "title": "Estadística Inferencial",
+    "section": "Ausencia de Significancia Estadística",
+    "text": "Ausencia de Significancia Estadística\n\n\n\nEscenario: No Efecto\n\nEstimador Puntual (RAR): 2,8%\nIntervalo de Confianza: Incluye el 0.\n\nInterpretación:\nAunque el punto muestra un beneficio (2,8%), el IC intercepta la línea del no efecto.\nEs estadísticamente posible que el valor real sea daño (un RAR negativo).\n\nNo hay evidencia suficiente para afirmar que el fármaco funciona."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#beneficio-clínico-demostrado",
+    "href": "sesiones/inferencia.html#beneficio-clínico-demostrado",
+    "title": "Estadística Inferencial",
+    "section": "Beneficio Clínico Demostrado",
+    "text": "Beneficio Clínico Demostrado\n\n\n\nEscenario: Éxito Terapéutico\n\nUmbral de Recomendación: RAR &gt; 0,5%\nLímite Inferior del IC: 0,9%\n\nInterpretación:\nEl estudio es estadísticamente significativo (no toca el 0) y su beneficio mínimo (0,9%) supera el umbral clínico (0,5%).\n\nExiste evidencia sólida y suficiente para recomendar la terapia, ya que incluso en el peor escenario, el beneficio es relevante."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#daño-clínico-significativo",
+    "href": "sesiones/inferencia.html#daño-clínico-significativo",
+    "title": "Estadística Inferencial",
+    "section": "Daño Clínico Significativo",
+    "text": "Daño Clínico Significativo\n\n\n\n\nEscenario: Rechazo Terapéutico\nContexto: El fármaco aumenta el riesgo (RAR negativo).\n\nLímite Superior del IC: No intercepta el umbral de daño mínimo.\nInterpretación:\nEl estudio informa un daño estadístico significativo. El beneficio mínimo demostrado es tan bajo (o el daño es tan alto) que se sitúa lejos de cualquier umbral aceptable.\n\nSe debe rechazar la terapia. El riesgo es real y su magnitud es clínicamente inaceptable."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#test-de-hipótesis-9",
+    "href": "sesiones/inferencia.html#test-de-hipótesis-9",
+    "title": "Estadística Inferencial",
+    "section": "Test de hipótesis [9]",
+    "text": "Test de hipótesis [9]\n\n\nHipótesis: Afirmación acerca de una o más poblaciones (acerca de un parámetro).\n\n\nNula \\(H_0: p_A = p_B\\)\nAlternativa \\(H_A: p_A \\neq p_B\\)\n\n \n\n\\[\\text{Estadística de prueba} = \\frac{\\text{estadística relevante} - \\text{parámetro supuesto}}{\\text{error estándar de la estadística relevante}}\\]"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#conceptos-clave-del-test",
+    "href": "sesiones/inferencia.html#conceptos-clave-del-test",
+    "title": "Estadística Inferencial",
+    "section": "Conceptos Clave del Test",
+    "text": "Conceptos Clave del Test\n\n\n\\(H_0\\) (Nula)\nEs la hipótesis de “no diferencia”. Se asume verdadera hasta que la evidencia (los datos) demuestre lo contrario.\n\n\\(H_A\\) (Alternativa)\nEs la hipótesis del investigador. En este caso, es bilateral (\\(p_A \\neq p_B\\)), buscando cualquier diferencia en cualquier dirección.\n\n\nEl valor p resultante nos indicará la probabilidad de obtener nuestra estadística de prueba si la \\(H_0\\) fuera realmente cierta."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#errores-y-significancia-estadística",
+    "href": "sesiones/inferencia.html#errores-y-significancia-estadística",
+    "title": "Estadística Inferencial",
+    "section": "Errores y Significancia Estadística",
+    "text": "Errores y Significancia Estadística\n\n\n\nConceptos Fundamentales\n\nNivel de significancia (\\(\\alpha\\)): Probabilidad de rechazar \\(H_0\\) cuando es verdadera. Valores frecuentes: 0,01, 0,05 y 0,1.\nValor de p: Probabilidad de obtener, cuando \\(H_0\\) es verdadera, un valor de estadístico de prueba tan extremo como o más extremo que el calculado en la realidad.\n\n\nMatriz de Decisión\n\n\n\n\n\n\n\n\nCondición Real\nDecisión: No Rechazar \\(H_0\\)\nDecisión: Rechazar \\(H_0\\)\n\n\n\n\n\\(H_0\\) es Verdadera\nDecisión Correcta\nError Tipo I (\\(\\alpha\\))\n\n\n\\(H_0\\) es Falsa\nError Tipo II (\\(\\beta\\))\nDecisión Correcta (Potencia)\n\n\n\n\n\nError Tipo I: Rechazar una \\(H_0\\) que es verdadera.\n\n\nError Tipo II: Aceptar (no rechazar) una \\(H_0\\) que es falsa."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#interpretación-del-valor-p",
+    "href": "sesiones/inferencia.html#interpretación-del-valor-p",
+    "title": "Estadística Inferencial",
+    "section": "Interpretación del Valor p",
+    "text": "Interpretación del Valor p\n\n\n\n\n\n\nRegla de Oro\n\n\nSi el valor p \\(\\leq \\alpha\\), los resultados son estadísticamente significativos y procedemos a rechazar la hipótesis nula.\n\n\n\nEl valor p mide la compatibilidad de los datos observados con la hipótesis nula.\nUn valor p pequeño indica que los datos son poco probables bajo el supuesto de que no hay efecto (\\(H_0\\))."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#qué-se-puede-comparar-en-la-hipótesis-6",
+    "href": "sesiones/inferencia.html#qué-se-puede-comparar-en-la-hipótesis-6",
+    "title": "Estadística Inferencial",
+    "section": "¿Qué se puede comparar en la hipótesis? [6]",
+    "text": "¿Qué se puede comparar en la hipótesis? [6]\n\n\n\n\n1. Medidas de Efecto\nSuelen utilizarse en estudios de asociación y ensayos clínicos para evaluar impacto.\n\nRiesgo Relativo (RR)\nOdds Ratio (OR)\nReducción Absoluta de Riesgo (RAR)\nReducción Relativa de Riesgo (RRR)\nNúmero Necesario a Tratar (NNT)\n\n\n2. Parámetros Tradicionales\nFundamentales para la descripción de poblaciones y comparaciones básicas.\n\nMedia (\\(\\mu\\))\nProporción (\\(p\\))\nVarianza (\\(\\sigma^2\\))\nDiferencia de Medias (\\(\\mu_1 - \\mu_2\\))"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#relación-entre-datos-y-test",
+    "href": "sesiones/inferencia.html#relación-entre-datos-y-test",
+    "title": "Estadística Inferencial",
+    "section": "Relación entre Datos y Test",
+    "text": "Relación entre Datos y Test\n\nNota Clínica: Mientras que los parámetros tradicionales nos dicen si hay una diferencia, las medidas de efecto (especialmente el RAR y NNT) nos dicen qué tan importante es esa diferencia para la práctica médica real."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#diagrama-de-decisión-para-variables-categóricas-8",
+    "href": "sesiones/inferencia.html#diagrama-de-decisión-para-variables-categóricas-8",
+    "title": "Estadística Inferencial",
+    "section": "Diagrama de Decisión para Variables Categóricas [8]",
+    "text": "Diagrama de Decisión para Variables Categóricas [8]\n\nLa siguiente tabla proporciona una guía visual para seleccionar la prueba estadística adecuada al analizar datos categóricos (cuentas) en una tabla de contingencia de 2x2, basándose en si los datos son pareados o no pareados.\n\n\n\nTipo de Dato\nRelación\nPrueba Estadística\n\n\n\n\nCategórico\nPareado\nMcNemar\n\n\nCategórico\nNo Pareado\nFisher Exacto / Chi-cuadrado"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#flujo-de-decisión-para-variables-continuas-8",
+    "href": "sesiones/inferencia.html#flujo-de-decisión-para-variables-continuas-8",
+    "title": "Estadística Inferencial",
+    "section": "Flujo de Decisión para Variables Continuas [8]",
+    "text": "Flujo de Decisión para Variables Continuas [8]\nAl analizar datos cuantitativos, el primer paso es determinar si los datos siguen una distribución normal (Pruebas Paramétricas) o no (Pruebas No Paramétricas)."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#pruebas-paramétricas",
+    "href": "sesiones/inferencia.html#pruebas-paramétricas",
+    "title": "Estadística Inferencial",
+    "section": "1. Pruebas Paramétricas",
+    "text": "1. Pruebas Paramétricas\n\nSe utilizan cuando los datos cumplen con los supuestos de normalidad y homocedasticidad.\nDiseño Pareado (Muestras dependientes)\n\n2 grupos: Prueba t de Student para muestras pareadas.\n&gt; 2 grupos: ANOVA (Análisis de Varianza) para medidas repetidas.\n\nDiseño No Pareado (Muestras independientes)\n\n2 grupos: Prueba t de Student para muestras independientes.\n&gt; 2 grupos: ANOVA (Análisis de Varianza) de una vía."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#pruebas-no-paramétricas",
+    "href": "sesiones/inferencia.html#pruebas-no-paramétricas",
+    "title": "Estadística Inferencial",
+    "section": "2. Pruebas No Paramétricas",
+    "text": "2. Pruebas No Paramétricas\n\nSe utilizan cuando los datos no siguen una distribución normal o el tamaño de muestra es muy pequeño.\nDiseño Pareado (Muestras dependientes)\n\n2 grupos: Prueba de rangos con signo de Wilcoxon.\n&gt; 2 grupos: Prueba de Friedman.\n\nDiseño No Pareado (Muestras independientes)\n\n2 grupos: Prueba U de Mann-Whitney (o suma de rangos de Wilcoxon).\n&gt; 2 grupos: Prueba de Kruskal-Wallis."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#nota-sobre-la-elección",
+    "href": "sesiones/inferencia.html#nota-sobre-la-elección",
+    "title": "Estadística Inferencial",
+    "section": "Nota sobre la elección",
+    "text": "Nota sobre la elección\n\n\n\n\n\n\nImportant\n\n\nRecuerda realizar siempre una prueba de normalidad (como Shapiro-Wilk) antes de decidir entre el camino paramétrico o no paramétrico."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#ejercicio-de-ejemplo-9",
+    "href": "sesiones/inferencia.html#ejercicio-de-ejemplo-9",
+    "title": "Estadística Inferencial",
+    "section": "Ejercicio de Ejemplo [9]",
+    "text": "Ejercicio de Ejemplo [9]\n\nSe requiere conocer la concentración media de una enzima en una determinada población. ¿Puede concluirse que la concentración media es distinta de 25?\n1. Datos del Problema\n\nHipótesis Nula (\\(H_0\\)): \\(\\mu = 25\\)\nHipótesis Alternativa (\\(H_A\\)): \\(\\mu \\neq 25\\) (Prueba de dos colas)\nTamaño de muestra (\\(n\\)): 10\nPromedio muestral (\\(\\bar{x}\\)): 22\nVarianza conocida (\\(\\sigma^2\\)): 45\nNivel de significancia (\\(\\alpha\\)): 0,05"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#conclusión",
+    "href": "sesiones/inferencia.html#conclusión",
+    "title": "Estadística Inferencial",
+    "section": "4. Conclusión",
+    "text": "4. Conclusión\nNo se rechaza \\(H_0\\).\nLa evidencia estadística indica que \\(H_0\\) puede ser verdadera; por lo tanto, la media de la concentración de la enzima puede ser igual a 25 con un nivel de confianza del 95%."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#procedimiento-para-el-cálculo",
+    "href": "sesiones/inferencia.html#procedimiento-para-el-cálculo",
+    "title": "Estadística Inferencial",
+    "section": "Procedimiento para el Cálculo",
+    "text": "Procedimiento para el Cálculo\nEl objetivo es determinar la probabilidad acumulada inferior para un estadístico de prueba \\(z\\) calculado. Esta lámina muestra el caso específico para un \\(z = -1,41\\)."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#otro-ejercicio-de-ejemplo-9",
+    "href": "sesiones/inferencia.html#otro-ejercicio-de-ejemplo-9",
+    "title": "Estadística Inferencial",
+    "section": "Otro Ejercicio de Ejemplo [9]",
+    "text": "Otro Ejercicio de Ejemplo [9]\nSe requiere conocer si hay diferencias en la actividad total del complemento serológico en dos poblaciones (enfermos vs. saludables).\n1. Datos y Parámetros del Problema\n\n\nMuestra 1 (Enfermas): * \\(n_1 = 10\\) * \\(\\bar{x}_1 = 62,6\\) * \\(s_1 = 33,8\\)\n\nMuestra 2 (Saludables): * \\(n_2 = 20\\) * \\(\\bar{x}_2 = 47,2\\) * \\(s_2 = 10,1\\)\n\n\nHipótesis:\n\nNula (\\(H_0\\)): \\(\\mu_1 - \\mu_2 = 0\\) (No hay diferencia)\nAlternativa (\\(H_A\\)): \\(\\mu_1 - \\mu_2 \\neq 0\\) (Hay diferencia significativa)\nSignificancia (\\(\\alpha\\)): 0,05"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#estadístico-de-prueba-t",
+    "href": "sesiones/inferencia.html#estadístico-de-prueba-t",
+    "title": "Estadística Inferencial",
+    "section": "2. Estadístico de Prueba (\\(t'\\))",
+    "text": "2. Estadístico de Prueba (\\(t'\\))\nAl tener varianzas desconocidas y distintas, utilizamos la fórmula del estadístico \\(t'\\) de Welch:\n\\[t' = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}\\]\nSustituyendo los valores:\n\\[t' = \\frac{(62,6 - 47,2) - 0}{\\sqrt{\\frac{(33,8)^2}{10} + \\frac{(10,1)^2}{20}}} = \\frac{15,4}{10,92} = \\mathbf{1,41}\\]"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#representación-gráfica-y-región-de-decisión",
+    "href": "sesiones/inferencia.html#representación-gráfica-y-región-de-decisión",
+    "title": "Estadística Inferencial",
+    "section": "3. Representación Gráfica y Región de Decisión",
+    "text": "3. Representación Gráfica y Región de Decisión\n\n\n\n\n\n\n\nImportant\n\n\nResultado del Valor p\nEl valor p para este contraste es 0,1862. Dado que \\(p &gt; 0,05\\), el resultado no cae en la zona de rechazo."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#conclusión-1",
+    "href": "sesiones/inferencia.html#conclusión-1",
+    "title": "Estadística Inferencial",
+    "section": "4. Conclusión",
+    "text": "4. Conclusión\nNo se rechaza \\(H_0\\).\nExiste evidencia estadística para afirmar que la diferencia entre la media de la actividad total del complemento serológico entre ambas poblaciones puede ser igual a cero. En otras palabras, no se encontraron diferencias significativas con un nivel de confianza del 95%."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#resumen-del-ejercicio",
+    "href": "sesiones/inferencia.html#resumen-del-ejercicio",
+    "title": "Estadística Inferencial",
+    "section": "Resumen del Ejercicio",
+    "text": "Resumen del Ejercicio\n\nEste ejercicio compara la actividad total del complemento serológico en dos poblaciones (enfermos vs. saludables).\n\n\n\nDatos\nMuestra 1 (Enfermas)\nMuestra 2 (Saludables)\n\n\n\n\nTamaño (\\(n\\))\n10\n20\n\n\nPromedio (\\(\\bar{x}\\))\n62,6\n47,2\n\n\nDesviación (\\(s\\))\n33,8\n10,1\n\n\n\n\nHipótesis: \\(H_0: \\mu_1 - \\mu_2 = 0\\) vs. \\(H_A: \\mu_1 - \\mu_2 \\neq 0\\)\nSignificancia (\\(\\alpha\\)): 0,05 (Dos colas, \\(\\alpha/2 = 0,025\\))"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#el-estadístico-de-prueba-t",
+    "href": "sesiones/inferencia.html#el-estadístico-de-prueba-t",
+    "title": "Estadística Inferencial",
+    "section": "1. El Estadístico de Prueba (\\(t'\\))",
+    "text": "1. El Estadístico de Prueba (\\(t'\\))\nUtilizamos la prueba t’ de Welch para varianzas desconocidas y distintas.\n\\[t' = \\frac{(62,6 - 47,2) - 0}{\\sqrt{\\frac{(33,8)^2}{10} + \\frac{(10,1)^2}{20}}} = \\frac{15,4}{10,92} = \\mathbf{1,41}\\]"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#determinación-de-grados-de-libertad-g.l.",
+    "href": "sesiones/inferencia.html#determinación-de-grados-de-libertad-g.l.",
+    "title": "Estadística Inferencial",
+    "section": "2. Determinación de Grados de Libertad (g.l.)",
+    "text": "2. Determinación de Grados de Libertad (g.l.)\n\nCuando las varianzas son distintas, los grados de libertad no se calculan de forma simple (\\(n_1+n_2-2\\)), sino mediante la fórmula de Satterthwaite, que pondera las varianzas muestrales.\n\n\n\nLa fórmula es compleja:\n\\[g.l.' = \\frac{\\left( \\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2} \\right)^2}{\\frac{(s_1^2/n_1)^2}{n_1 - 1} + \\frac{(s_2^2/n_2)^2}{n_2 - 1}}\\]\n\nSustituyendo los datos del problema, obtenemos:\n\\[g.l.' = 10,9 \\approx \\mathbf{11}\\]\n\nEste valor aproximado de \\(11\\) es el que usaremos para entrar en la tabla t-Student."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#uso-de-la-tabla-t-student-y-decisión",
+    "href": "sesiones/inferencia.html#uso-de-la-tabla-t-student-y-decisión",
+    "title": "Estadística Inferencial",
+    "section": "3. Uso de la Tabla t-Student y Decisión",
+    "text": "3. Uso de la Tabla t-Student y Decisión\n\nPara tomar la decisión, buscamos el valor crítico en la tabla t-Student.\nPuntos clave para la búsqueda:\n\nFilas (g.l.): Buscamos la fila correspondiente a 11 grados de libertad calculados.\nColumnas (\\(\\alpha\\)): Dado que es un contraste de dos colas con \\(\\alpha=0,05\\), buscamos la columna para 0,025 (que es \\(\\alpha/2\\) o \\(1 - \\alpha/2\\) dependiendo de la tabla).\nValor Crítico: La intersección de la fila 11 y la columna 0,025 nos da un valor crítico de 2,2010.\n\nRegla de Decisión:\n\nNuestro estadístico calculado es \\(|t'_{calc}| = 1,41\\).\nEl valor crítico es \\(t'_{crit} = 2,2010\\).\n\nComo \\(|1,41| &lt; 2,2010\\), el estadístico cae en la región de aceptación (no rechazo). El valor \\(p\\) correspondiente es \\(0,1862\\), que es mayor que \\(\\alpha = 0,05\\)."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#conclusión-2",
+    "href": "sesiones/inferencia.html#conclusión-2",
+    "title": "Estadística Inferencial",
+    "section": "4. Conclusión",
+    "text": "4. Conclusión\nNo se rechaza \\(H_0\\).\nNo hay evidencia significativa para afirmar que existe una diferencia en la actividad del complemento entre ambos grupos."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#apéndice-visual-grados-de-libertad-y-tabla-t-student",
+    "href": "sesiones/inferencia.html#apéndice-visual-grados-de-libertad-y-tabla-t-student",
+    "title": "Estadística Inferencial",
+    "section": "Apéndice Visual: Grados de Libertad y Tabla t-Student",
+    "text": "Apéndice Visual: Grados de Libertad y Tabla t-Student\n\nA continuación, se presenta la lámina original que ilustra el cálculo complejo de los grados de libertad (\\(10,9 \\approx 11\\)) y el procedimiento visual para encontrar el valor crítico de \\(2,2010\\) en la tabla t-Student, marcando las flechas que conectan el cálculo con la fila y la columna correctas."
+  },
+  {
+    "objectID": "sesiones/inferencia.html#reflexión-final",
+    "href": "sesiones/inferencia.html#reflexión-final",
+    "title": "Estadística Inferencial",
+    "section": "Reflexión final",
+    "text": "Reflexión final\n\n\n\n\n\n\nTip\n\n\nLa próxima vez que veas un reporte de laboratorio o un paper epidemiológico, no busques solo el asterisco del valor p. Busca el Intervalo de Confianza y pregúntate: ¿Es esta diferencia importante para mi población?"
+  },
+  {
+    "objectID": "sesiones/inferencia.html#bibliografía",
+    "href": "sesiones/inferencia.html#bibliografía",
+    "title": "Estadística Inferencial",
+    "section": "Bibliografía",
+    "text": "Bibliografía"
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#etimología-y-origen",
+    "href": "sesiones/fundamentos.html#etimología-y-origen",
+    "title": "Conceptos Fundamentales",
+    "section": "Etimología y Origen",
+    "text": "Etimología y Origen\n\n\n\n\n\n\n\n\n\nAlemán Statistik: Término asociado a Gottfried Achenwall.\nLatín status: Significa estado, situación o posición.\nOriginalmente, la estadística estaba ligada a la recopilación de datos por parte de los Estados para su administración."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#definiciones-clave",
+    "href": "sesiones/fundamentos.html#definiciones-clave",
+    "title": "Conceptos Fundamentales",
+    "section": "Definiciones Clave",
+    "text": "Definiciones Clave\n\n\nEstadística\nEs la disciplina encargada de recolectar, organizar, presentar, analizar e interpretar datos numéricos para obtener inferencias a partir de ellos.\n\nBioestadística\nConsiste en la aplicación de estas técnicas numéricas para obtener información a partir de datos provenientes de las ciencias biológicas y de la salud."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#las-cuatro-fases-del-método-estadístico",
+    "href": "sesiones/fundamentos.html#las-cuatro-fases-del-método-estadístico",
+    "title": "Conceptos Fundamentales",
+    "section": "Las Cuatro Fases del Método Estadístico",
+    "text": "Las Cuatro Fases del Método Estadístico\n\nRecolección de datos.\nOrganización de datos.\nRepresentación de resultados.\nFormulación de conclusiones."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#ramas-principales-de-la-estadística",
+    "href": "sesiones/fundamentos.html#ramas-principales-de-la-estadística",
+    "title": "Conceptos Fundamentales",
+    "section": "Ramas Principales de la Estadística",
+    "text": "Ramas Principales de la Estadística\n📊 Descriptiva o Deductiva\nResume, describe, analiza y representa un grupo de datos utilizando métodos numéricos y gráficos.\n📉 Inferencial o Inductiva\nTrabaja con los datos de la estadística descriptiva y se basa en la probabilidad para generalizar los resultados de una muestra hacia una población completa."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#glosario-esencial-i",
+    "href": "sesiones/fundamentos.html#glosario-esencial-i",
+    "title": "Conceptos Fundamentales",
+    "section": "Glosario Esencial (I)",
+    "text": "Glosario Esencial (I)\n\n\nPoblación (Universo): Conjunto de individuos o elementos que comparten propiedades comunes.\nMuestra: Es un subconjunto extraído de una población.\nIndividuo (unidad de observación): La persona u objeto específico que contiene la información que se desea estudiar.\nVariable: Cualquier característica que varía entre las unidades de observación.\nCategorías: Todas las respuestas posibles de dicha variable. Deben ser exhaustivas y excluyentes."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#glosario-esencial-ii",
+    "href": "sesiones/fundamentos.html#glosario-esencial-ii",
+    "title": "Conceptos Fundamentales",
+    "section": "Glosario Esencial (II)",
+    "text": "Glosario Esencial (II)\nDato vs. Información\n\n\nDato: El valor crudo obtenido de la observación (la “materia prima”).\nInformación: El resultado de procesar esos datos (no existe información sin datos)."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#glosario-esencial-iii",
+    "href": "sesiones/fundamentos.html#glosario-esencial-iii",
+    "title": "Conceptos Fundamentales",
+    "section": "Glosario Esencial (III)",
+    "text": "Glosario Esencial (III)\nParámetro vs. Estadígrafo\n\n\n\n\n\n\n\n\nConcepto\nPoblación\nMuestra\n\n\n\n\nFunción Matemática\nParámetro (e.g., Media poblacional \\(\\mu\\))\nEstadígrafo o Estadístico (e.g., Media muestral \\(\\bar{x}\\))"
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#casos-de-estudio-prueba-de-hipótesis",
+    "href": "sesiones/fundamentos.html#casos-de-estudio-prueba-de-hipótesis",
+    "title": "Conceptos Fundamentales",
+    "section": "Casos de Estudio: Prueba de Hipótesis",
+    "text": "Casos de Estudio: Prueba de Hipótesis\nEstudio de Hipertensión de Smith et al. (1979)\n389 pacientes con hipertensión leve divididos en:\n\nGrupo Tratamiento: 193 pacientes\nGrupo Control: 196 pacientes\n\nObjetivo: Evaluar si el tratamiento previene la progresión a hipertensión severa, complicaciones o eventos graves."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#ejercicio-practico-1-imc-en-universitarios",
+    "href": "sesiones/fundamentos.html#ejercicio-practico-1-imc-en-universitarios",
+    "title": "Conceptos Fundamentales",
+    "section": "Ejercicio Practico 1: IMC en Universitarios",
+    "text": "Ejercicio Practico 1: IMC en Universitarios\nEscenario\nSe analiza una muestra de 100 estudiantes universitarios con beca de alimentación para evaluar su Índice de Masa Corporal (IMC) a partir del peso y la estatura.\nIdentifica el elemento correspondiente a cada concepto de la lista interactiva a continuación."
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#ejercicio-interactivo-conceptos-de-muestreo",
+    "href": "sesiones/fundamentos.html#ejercicio-interactivo-conceptos-de-muestreo",
+    "title": "Conceptos Fundamentales",
+    "section": "Ejercicio Interactivo: Conceptos de Muestreo",
+    "text": "Ejercicio Interactivo: Conceptos de Muestreo\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em;\"&gt;1. En el estudio de 100 estudiantes con beca, ¿quién es el 'Individuo'?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_bio = Inputs.radio(\n  [\"Los 100 estudiantes\", \"Cada estudiante universitario con beca\", \"La beca de alimentación\", \"El IMC\"], \n  { value: null }\n)\n\n// Pregunta 2: Población vs Muestra\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;2. Si el estudio concluye algo sobre el IMC, ¿a qué grupo se intenta generalizar (Población)?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_bio = Inputs.radio(\n  [\"A los 100 estudiantes seleccionados\", \"A todos los estudiantes con beca\", \"A todos los habitantes de la ciudad\"], \n  { value: null}\n)\n\n// Pregunta 3: Variable\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;3. ¿Qué elemento representa la 'Variable' principal en este ejercicio?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q3_bio = Inputs.radio(\n  [\"El peso y la estatura (IMC)\", \"El número 100\", \"La universidad\", \"El género de los alumnos\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1_bio === \"Cada estudiante universitario con beca\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; El individuo o unidad de observación es el ente mínimo que posee la característica.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Recuerda que el individuo es la unidad singular de observación.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2_bio === \"A todos los estudiantes con beca\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; La población (universo) es el conjunto total que comparte la propiedad de interés.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; El grupo de 100 es solo la muestra; la población es el conjunto mayor.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q3_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3_bio === \"El peso y la estatura (IMC)\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; La variable es la característica que varía (estatura, peso, IMC) entre individuos.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; El número 100 es un dato constante (tamaño muestral), no la característica medida.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#ejercicio-2-análisis-de-situación-a",
+    "href": "sesiones/fundamentos.html#ejercicio-2-análisis-de-situación-a",
+    "title": "Conceptos Fundamentales",
+    "section": "Ejercicio 2: Análisis de Situación (A)",
+    "text": "Ejercicio 2: Análisis de Situación (A)\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1.1em;\"&gt;Situación: Un estudio de 300 hogares sobre hijos en edad escolar.&lt;/p&gt;`\n\n\n\n\n\n\n\nhtml`&lt;p style=\"margin-bottom: 3px; font-size: 1em;\"&gt;1. ¿Cuál es la &lt;b&gt;Población&lt;/b&gt; objetivo?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof qA_pop = Inputs.text({\n  placeholder: \"Escribe tu respuesta y presiona Enter...\", \n  submit: true\n})\n\n// Pregunta A2: Variable\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;2. ¿Cuál es la &lt;b&gt;Variable de Interés&lt;/b&gt; principal?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof qA_var = Inputs.radio(\n  [\"Hijos en edad escolar\", \"Nombre de la escuela\", \"Ubicación del hogar\", \"Edad de los padres\"], \n  { value: null }\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${qA_pop === \"\" ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Escribe la población y presiona 'Enter'...&lt;/div&gt;` : \n  qA_pop.toLowerCase().includes(\"hogar\") ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Población - ¡Correcto!&lt;/b&gt; Son todos los hogares (de donde extrajimos la muestra de 300).&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Población - Casi...&lt;/b&gt; Piensa en el conjunto total de unidades (hogares) que estamos estudiando.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${qA_var === null ? \n  html`&lt;div style=\"font-style: italic; color: gray; margin-top: 10px;\"&gt;Selecciona la variable...&lt;/div&gt;` : \n  qA_var === \"Hijos en edad escolar\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Variable - ¡Correcto!&lt;/b&gt; El número o presencia de hijos es el dato que recolectamos de cada hogar.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Variable - Incorrecto.&lt;/b&gt; Busca el atributo que realmente estamos contando o midiendo en los hogares.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#ejercicio-2-análisis-de-situación-b",
+    "href": "sesiones/fundamentos.html#ejercicio-2-análisis-de-situación-b",
+    "title": "Conceptos Fundamentales",
+    "section": "Ejercicio 2: Análisis de Situación (B)",
+    "text": "Ejercicio 2: Análisis de Situación (B)\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1.1em;\"&gt;Situación: Un estudio de 250 pacientes sobre la distancia hacia el hospital.&lt;/p&gt;`\n\n\n\n\n\n\n\nhtml`&lt;p style=\"margin-bottom: 3px; font-size: 1em;\"&gt;1. ¿Cuál es la &lt;b&gt;Población&lt;/b&gt; (Universo) de este estudio?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof qB_pop = Inputs.text({\n  placeholder: \"Escribe tu respuesta y presiona Enter...\", \n  submit: true\n})\n\n// Pregunta B2: Variable\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;2. ¿Cuál es la &lt;b&gt;Variable de Interés&lt;/b&gt; que se mide?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof qB_var = Inputs.radio(\n  [\"El Hospital\", \"Los 250 pacientes\", \"Distancia (en Km)\", \"Nombre del paciente\"], \n  { value: null }\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${qB_pop === \"\" ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Escribe la población y presiona 'Enter'...&lt;/div&gt;` : \n  qB_pop.toLowerCase().includes(\"paciente\") ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Población - ¡Excelente!&lt;/b&gt; Se refiere a todos los pacientes (potenciales o reales) del centro de salud.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Población - Revisa.&lt;/b&gt; ¿Sobre quiénes queremos generalizar los resultados de la distancia?&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${qB_var === null ? \n  html`&lt;div style=\"font-style: italic; color: gray; margin-top: 10px;\"&gt;Selecciona la variable...&lt;/div&gt;` : \n  qB_var === \"Distancia (en Km)\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Variable - ¡Correcto!&lt;/b&gt; La distancia es la característica numérica que varía entre un paciente y otro.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Variable - Incorrecto.&lt;/b&gt; El hospital es el lugar y los 250 son la muestra. Busca el atributo medido.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/fundamentos.html#reflexión-final",
+    "href": "sesiones/fundamentos.html#reflexión-final",
+    "title": "Conceptos Fundamentales",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\n\n\n\n\nLa medicina es una ciencia de probabilidades y el arte de manejar la incertidumbre.\n— Sir William Osler\n\n\nEsta frase resume por qué estudiamos bioestadística: para cuantificar esa probabilidad y tomar decisiones clínicas informadas a pesar de la incertidumbre."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#qué-es-la-dispersión",
+    "href": "sesiones/dispersion.html#qué-es-la-dispersión",
+    "title": "Medidas de Dispersión",
+    "section": "¿Qué es la Dispersión?",
+    "text": "¿Qué es la Dispersión?\n\n\n\n\n\n\n\n\n\nDel latín dispersio, significa la acción de dividir y desparramar desordenadamente.\n¿Por qué es necesaria? La media representa el centro, pero no nos dice qué tan representativa es de cada individuo. Interpretar solo la media implica perder la información contenida en la variabilidad.\nLas medidas de dispersión cuantifican la distancia de las observaciones respecto al centro."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#estadísticos-según-escala",
+    "href": "sesiones/dispersion.html#estadísticos-según-escala",
+    "title": "Medidas de Dispersión",
+    "section": "Estadísticos según Escala",
+    "text": "Estadísticos según Escala\nRecordemos que la elección de la medida depende de la naturaleza de la variable:\n\n\n\n\nEscala\nPropiedad\nTendencia Central\nDispersión\n\n\n\n\nNominal\nEquivalencia\nModa\n-\n\n\nOrdinal\nOrden\nMediana\nRango / Cuartiles\n\n\nIntervalo\nUnidad cero relativo\nMedia\nDesviación Típica\n\n\nRazón\nUnidad cero absoluto\nMedia\nCoeficiente Variación"
+  },
+  {
+    "objectID": "sesiones/dispersion.html#varianza-s2-y-desviación-típica-s",
+    "href": "sesiones/dispersion.html#varianza-s2-y-desviación-típica-s",
+    "title": "Medidas de Dispersión",
+    "section": "Varianza (\\(S^2\\)) y Desviación Típica (\\(S\\))",
+    "text": "Varianza (\\(S^2\\)) y Desviación Típica (\\(S\\))\n\nSon las medidas más utilizadas para escalas de intervalo o razón.\n\nVarianza (\\(\\sigma^2\\)): Es el promedio de los cuadrados de las desviaciones de los datos respecto a su media. Su unidad de medida queda elevada al cuadrado.\n\n\\[\\sigma^2 = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n}\\]\n\nDesviación Típica (\\(\\sigma\\)): Es la raíz cuadrada de la varianza. Expresa la dispersión en las mismas unidades que los datos originales.\n\n\\[\\sigma = \\sqrt{\\sigma^2} = \\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n}}\\]\n\nSi la distribución es simétrica, la desviación típica representa adecuadamente los desvíos superiores e inferiores."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#tabla-de-datos-de-numero-de-hermanos",
+    "href": "sesiones/dispersion.html#tabla-de-datos-de-numero-de-hermanos",
+    "title": "Medidas de Dispersión",
+    "section": "Tabla de Datos de numero de hermanos",
+    "text": "Tabla de Datos de numero de hermanos\n\n\n\nDicen ellos\nSe les asigna\nError resultante\nErrores al cuadrado\n\n\n\n\n1\n4\n+3\n9\n\n\n3\n4\n+1\n1\n\n\n4\n4\n0\n0\n\n\n5\n4\n-1\n1\n\n\n7\n4\n-3\n9\n\n\nSuma\n20\n0\n20"
+  },
+  {
+    "objectID": "sesiones/dispersion.html#ejemplo-de-uso",
+    "href": "sesiones/dispersion.html#ejemplo-de-uso",
+    "title": "Medidas de Dispersión",
+    "section": "Ejemplo de Uso",
+    "text": "Ejemplo de Uso\nEn un estudio realizado con cien niños tratados, se observó la duración de la fiebre con los siguientes parámetros:\n\nMedia (\\(\\mu\\)): 3 días\nDesviación típica (\\(\\sigma\\)): 1 día"
+  },
+  {
+    "objectID": "sesiones/dispersion.html#interpretación-de-la-muestra",
+    "href": "sesiones/dispersion.html#interpretación-de-la-muestra",
+    "title": "Medidas de Dispersión",
+    "section": "Interpretación de la Muestra",
+    "text": "Interpretación de la Muestra\n\nLos resultados describen el comportamiento del grupo respecto al valor central:\n\nEl centro de la muestra se sitúa en los 3 días.\nLos niños se alejaban de este centro, en promedio, 1 día (tanto por arriba como por abajo del valor central).\n\nAnálisis de la Dispersión\nPara evaluar si la desviación típica es significativa, se utiliza el siguiente criterio:\n\nDistribución Simétrica: Al ser un promedio de distancias, existen valores mayores y menores que se equilibran mutuamente.\nRegla del 95%: En una distribución simétrica, aproximadamente el 95% de los valores se localizan a una distancia de dos desviaciones típicas respecto a la media.\n\n\n\nDato clave: En este ejemplo, el 95% de los casos se encontraría entre 1 y 5 días de fiebre (\\(3 \\pm 2\\))."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#propiedades-de-la-desviación-estándar-en-la-distribución-normal",
+    "href": "sesiones/dispersion.html#propiedades-de-la-desviación-estándar-en-la-distribución-normal",
+    "title": "Medidas de Dispersión",
+    "section": "Propiedades de la Desviación Estándar en la Distribución Normal",
+    "text": "Propiedades de la Desviación Estándar en la Distribución Normal\n\nEsta lámina ilustra cómo la desviación estándar (\\(\\sigma\\)) se utiliza para determinar los límites donde se concentra la mayor parte de los valores de una población o muestra que sigue una distribución normal, tomando la media (\\(\\mu\\)) como punto de partida.\n\n\n\nFigure 1: Distribución Normal: Proporciones de datos dentro de límites de \\(\\sigma\\)."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#coeficiente-de-variación-cv",
+    "href": "sesiones/dispersion.html#coeficiente-de-variación-cv",
+    "title": "Medidas de Dispersión",
+    "section": "Coeficiente de Variación (CV)",
+    "text": "Coeficiente de Variación (CV)\nEs una medida de dispersión relativa que permite comparar la variabilidad entre grupos con distintas unidades o medias muy diferentes.\n\\[CV = \\left( \\frac{S}{\\bar{X}} \\right) \\times 100\\]\n\nInterpretación: Un CV alto indica una gran heterogeneidad en los datos respecto a la media."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#asimetría-y-curtosis",
+    "href": "sesiones/dispersion.html#asimetría-y-curtosis",
+    "title": "Medidas de Dispersión",
+    "section": "Asimetría y Curtosis",
+    "text": "Asimetría y Curtosis\nDeterminan cómo se distribuyen los datos alrededor del centro:\n\nAsimetría: Indica si los datos se agrupan más hacia un lado de la media.\n\nBowley: Basado en cuartiles. Si es \\(&gt;0\\) es asimétrica positiva; si es \\(&lt;0\\) es negativa.\n\nCurtosis: Define qué tan “puntiaguda” o plana es la distribución (Leptocúrtica, Mesocúrtica o Platicúrtica)."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#asimetría-skewness",
+    "href": "sesiones/dispersion.html#asimetría-skewness",
+    "title": "Medidas de Dispersión",
+    "section": "Asimetría (Skewness)",
+    "text": "Asimetría (Skewness)\nLa asimetría indica hacia dónde se “inclina” la distribución de los datos respecto a la media."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#curtosis-apuntamiento",
+    "href": "sesiones/dispersion.html#curtosis-apuntamiento",
+    "title": "Medidas de Dispersión",
+    "section": "Curtosis (Apuntamiento)",
+    "text": "Curtosis (Apuntamiento)\nLa curtosis mide qué tan “puntiaguda” es la distribución y la concentración de datos en las colas (presencia de valores extremos)."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#rango-intercuartílico-iqr",
+    "href": "sesiones/dispersion.html#rango-intercuartílico-iqr",
+    "title": "Medidas de Dispersión",
+    "section": "Rango Intercuartílico (IQR)",
+    "text": "Rango Intercuartílico (IQR)\nEl IQR es una medida de dispersión robusta que se enfoca en el 50% central de los datos, siendo menos sensible a valores atípicos que la desviación típica."
+  },
+  {
+    "objectID": "sesiones/dispersion.html#caso-comparación-de-grupos",
+    "href": "sesiones/dispersion.html#caso-comparación-de-grupos",
+    "title": "Medidas de Dispersión",
+    "section": "Caso: Comparación de Grupos",
+    "text": "Caso: Comparación de Grupos\n\n\n\nSi tenemos dos grupos de pacientes con la misma media de edad (\\(\\bar{X}=40\\)), pero el Grupo A tiene una \\(S=2\\) y el Grupo B una \\(S=15\\):\n\nviewof seleccion_grupo = Inputs.radio(\n  [\"Grupo A\", \"Grupo B\"], \n  { label: \"¿Cuál grupo es más homogéneo (datos más cerca de la media)?\" }\n)\n\n\n\n\n\n\n\n\n\n\nhtml`${seleccion_grupo === \"Grupo A\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;&lt;b&gt;¡Correcto!&lt;/b&gt; A menor desviación típica, mayor es la concentración de datos en torno a la media.&lt;/div&gt;` : \n  seleccion_grupo === null ? \"\" : html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;&lt;b&gt;Incorrecto.&lt;/b&gt; El Grupo B tiene mucha más dispersión (15 vs 2).&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/dispersion.html#respuestas",
+    "href": "sesiones/dispersion.html#respuestas",
+    "title": "Medidas de Dispersión",
+    "section": "Respuestas",
+    "text": "Respuestas\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em;\"&gt;1. Según el Ejercicio 1, ¿entre qué márgenes aproximados cabe esperar que fluctúe la edad del 95% de los pacientes?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_bio = Inputs.radio(\n  [\"Entre 82 y 90 años\", \"Entre 74 y 90 años\", \"Entre 66 y 98 años\", \"Entre 80 y 84 años\"], \n  { value: null }\n)\n\n// Pregunta 2: DE Poblacional vs Muestral\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;2. Utilizando los datos del Ejercicio 2, ¿cuál es el valor de la desviación estándar muestral?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_bio = Inputs.radio(\n  [\"6.0\", \"6.3\", \"5.8\", \"7.1\"], \n  { value: null}\n)\n\n// Pregunta 3: Significado de la DE\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;3. ¿Cómo se interpretan los resultados del Ejercicio 1 respecto al centro y la dispersión?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q3_bio = Inputs.radio(\n  [\"Es una población joven con poca variabilidad\", \"Es una población anciana que cubre un amplio margen (66 a 98 años)\", \"Todos los pacientes se alejan exactamente 16 años de la media\", \"La media de 82 años indica que no hay dispersión\"], \n  {value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 1...&lt;/div&gt;` : \n  q1_bio === \"Entre 66 y 98 años\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - ¡Correcto!&lt;/b&gt; El doble de la DE es 16 ($2 \\times 8$). Al restarlo y sumarlo a 82, obtenemos 66 y 98.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q1 - Incorrecto.&lt;/b&gt; Debes calcular $\\bar{x} \\pm 2\\sigma$ para obtener el intervalo del 95%.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 2...&lt;/div&gt;` : \n  q2_bio === \"6.3\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - ¡Correcto!&lt;/b&gt; La desviación estándar muestral para estos datos es 6.3.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;\"&gt;\n        &lt;b&gt;Q2 - Incorrecto.&lt;/b&gt; El valor 6.0 es la desviación poblacional. La muestral requiere el divisor $n-1$.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q3_bio === null ? \n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona la respuesta 3...&lt;/div&gt;` : \n  q3_bio === \"Es una población anciana que cubre un amplio margen (66 a 98 años)\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - ¡Correcto!&lt;/b&gt; Se trata de una población anciana cuyo desvío típico representa la distancia promedio al centro.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Q3 - Incorrecto.&lt;/b&gt; Revisa el enunciado: la media de 82 confirma que son ancianos y la DE indica su dispersión.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/dispersion.html#reflexión-final",
+    "href": "sesiones/dispersion.html#reflexión-final",
+    "title": "Medidas de Dispersión",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nInformar una media sin su medida de dispersión es una práctica incompleta en salud. La dispersión nos indica qué tan confiable es ese promedio para predecir el comportamiento de un paciente individual o la estabilidad de un indicador sanitario."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Bioestadística",
+    "section": "",
+    "text": "Acceso a las sesiones\nBienvenidos a las clases de bioestadística\nSelecciona una clase para abrir la presentación interactiva:\n\nClase 1: Fundamentos\nClase 2: Tipos de Variables\nClase 3: Tablas\nClase 4: Gráficos\nClase 5: Concepto de Demografía\nClase 6: Medidas de Frecuencia\nClase 7: Medidas de Resumen\nClase 8: Medidas de Dispersión\nClase 9: Inferencia Estadística\nClase 10: Probabilidad (adicional)\n\n\nNota de autoría y herramientas:\n\nR Project: El código y análisis fueron desarrollados en R Core Team (2025).\nApoyo de IA: Se utilizó Google Gemini como herramienta de apoyo para la síntesis de información y propuestas didácticas.\nPlataforma: El sitio ha sido construido con Quarto.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nConceptos Demografía\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nConceptos Fundamentales\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nEstadística Inferencial\n\n\n\n\n\n\nDr. Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nGráficos Estadísticos\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nMedidas de Dispersión\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nMedidas de Frecuencia\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nMedidas de Resumen y Posición\n\n\n\n\n\n\nDr Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nProbabilidades en Medicina\n\n\n\n\n\n\nDr. Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nTablas Estadísticas\n\n\n\n\n\n\nDr. Milton Urrutia\n\n\n\n\n\n\n\n\n\n\n\nVariables y Escalas de Medida\n\n\n\n\n\n\nDr. Milton Urrutia\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n\nCode\n1 + 1\n\n\n[1] 2"
+  },
+  {
+    "objectID": "sesiones/demografia.html#qué-es-la-demografía",
+    "href": "sesiones/demografia.html#qué-es-la-demografía",
+    "title": "Conceptos Demografía",
+    "section": "¿Qué es la Demografía?",
+    "text": "¿Qué es la Demografía?\n\n\n\n\n\n\n\n\n\nProcede del griego y se traduce como “descripción del pueblo”.\nLa ONU la define como la ciencia que estudia la población humana en su:\n\nDimensión y estructura.\nEvolución.\nCaracterísticas generales (punto de vista cuantitativo).\n\nAdemás, analiza los procesos de formación, conservación y desaparición de las poblaciones."
+  },
+  {
+    "objectID": "sesiones/demografia.html#métodos-de-estudio",
+    "href": "sesiones/demografia.html#métodos-de-estudio",
+    "title": "Conceptos Demografía",
+    "section": "Métodos de Estudio",
+    "text": "Métodos de Estudio\nExisten dos aproximaciones principales para obtener datos demográficos:\n\nMétodo Estadístico: El más exacto, basado en datos específicos de censos. En Chile, su principal desventaja es que se realizan cada 10 años.\nMétodo Compuesto: Combina técnicas para obtener conclusiones aproximadas.\n\nEjemplo: Usar la matrícula escolar para estimar migraciones o cantidad de menores en un año."
+  },
+  {
+    "objectID": "sesiones/demografia.html#demografía-en-salud-pública",
+    "href": "sesiones/demografia.html#demografía-en-salud-pública",
+    "title": "Conceptos Demografía",
+    "section": "Demografía en Salud Pública",
+    "text": "Demografía en Salud Pública\nSuministra datos críticos para:\n\nElaborar Tasas y otros indicadores de salud.\nEstudios Epidemiológicos: Requieren conocer la distribución de la población por persona, lugar y tiempo.\nPlanificación: Identificar problemas de salud pública y regiones relegadas económicamente.\nPrevención: Ayuda a prever consecuencias de pestes, hambrunas o accidentes."
+  },
+  {
+    "objectID": "sesiones/demografia.html#demografía-descriptiva",
+    "href": "sesiones/demografia.html#demografía-descriptiva",
+    "title": "Conceptos Demografía",
+    "section": "Demografía Descriptiva",
+    "text": "Demografía Descriptiva\nSe enfoca en el volumen, distribución geográfica, estructura y desarrollo poblacional. Utiliza estadísticas demográficas para analizar:\n\nEvolución de la población: Crecimiento intercensal (Ej: 5,9 millones en 1952 a 17,5 millones en 2017 en Chile).\nPirámides de Población: Gráficos que muestran la estructura por edad y sexo, evidenciando el envejecimiento demográfico a través del tiempo."
+  },
+  {
+    "objectID": "sesiones/demografia.html#fuentes-de-datos-demográficos",
+    "href": "sesiones/demografia.html#fuentes-de-datos-demográficos",
+    "title": "Conceptos Demografía",
+    "section": "Fuentes de Datos Demográficos",
+    "text": "Fuentes de Datos Demográficos\nAl ser una ciencia empírica, requiere registros de sucesos en un tiempo y lugar determinados. Las 3 fuentes básicas son:\n\nCensos: Recuento de personas y viviendas.\nEstadísticas Vitales: Registro continuo de hechos biológicos y legales.\nEncuestas Demográficas: Recolección por muestreo."
+  },
+  {
+    "objectID": "sesiones/demografia.html#estadísticas-vitales-en-chile",
+    "href": "sesiones/demografia.html#estadísticas-vitales-en-chile",
+    "title": "Conceptos Demografía",
+    "section": "Estadísticas Vitales en Chile",
+    "text": "Estadísticas Vitales en Chile\nInformación numérica sobre nacimientos, defunciones, matrimonios, uniones civiles y divorcios.\n\nRecolección: Servicio de Registro Civil e Identificación.\nProcesamiento: INE en colaboración con el MINSAL.\nCriterios de Registro: Puede ser por Lugar de Residencia o Lugar de Ocurrencia (este último puede dificultar la interpretación geográfica real).\nCaracterísticas: Universalidad, auspicio oficial, continuidad e instantaneidad."
+  },
+  {
+    "objectID": "sesiones/demografia.html#los-tres-pilares-del-crecimiento",
+    "href": "sesiones/demografia.html#los-tres-pilares-del-crecimiento",
+    "title": "Conceptos Demografía",
+    "section": "Los Tres Pilares del Crecimiento",
+    "text": "Los Tres Pilares del Crecimiento\nEl crecimiento de las poblaciones está determinado por:\n\n\nFecundidad: Frecuencia de nacimientos en grupos en edad de procrear (mujeres de 15 a 49 años).\n\nNivel de reemplazo: 2,1 hijos promedio por mujer.\n\nMortalidad: Número de defunciones en un área y periodo definido.\n\nIncluye tasas infantiles, neonatales y esperanza de vida al nacer.\n\nMigración: Movimiento que cruza un límite geográfico con cambio de residencia habitual. Puede ser internacional o interna (rural-urbana)."
+  },
+  {
+    "objectID": "sesiones/demografia.html#ejercicio-interactivo-tipos-de-datos",
+    "href": "sesiones/demografia.html#ejercicio-interactivo-tipos-de-datos",
+    "title": "Conceptos Demografía",
+    "section": "Ejercicio Interactivo: Tipos de Datos",
+    "text": "Ejercicio Interactivo: Tipos de Datos\nIdentifica la clasificación de los datos según el vínculo y complejidad.\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.9em;\"&gt;1. Si un investigador usa reportes del Registro Civil para su estudio, ¿qué tipo de dato es?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_dem = Inputs.radio(\n  [\"Dato Primario\", \"Dato Secundario\"], \n  { value: null }\n)\n\n// Pregunta 2: Complejidad\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 0.9em; margin-top: 20px;\"&gt;2. Un dato que requiere fuertes supuestos y operaciones matemáticas complejas es:&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_dem = Inputs.radio(\n  [\"Dato Directo\", \"Dato Indirecto\"], \n  { value: null }\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_dem === \"Dato Secundario\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; font-size: 0.8em;\"&gt;&lt;b&gt;Correcto.&lt;/b&gt; No hay vínculo directo; los datos fueron obtenidos con otros fines.&lt;/div&gt;` : \n  q1_dem === null ? \"\" : html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; font-size: 0.8em;\"&gt;&lt;b&gt;Incorrecto.&lt;/b&gt; El dato primario lo recoge el investigador directamente.&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_dem === \"Dato Indirecto\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; font-size: 0.8em; margin-top: 10px;\"&gt;&lt;b&gt;¡Exacto!&lt;/b&gt; Aplicar operaciones matemáticas complejas lo define como indirecto.&lt;/div&gt;` : \n  q2_dem === null ? \"\" : html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; font-size: 0.8em; margin-top: 10px;\"&gt;&lt;b&gt;Revisa:&lt;/b&gt; El dato directo se recolecta de manera simple.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/demografia.html#reflexión-final",
+    "href": "sesiones/demografia.html#reflexión-final",
+    "title": "Conceptos Demografía",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nLa demografía no solo nos dice cuántos somos, sino quiénes somos y qué riesgos enfrentamos. Sin sus datos de población y distribución, la bioestadística no tendría el denominador necesario para calcular las tasas que guían la salud pública."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#proporciones-razones-y-tasas",
+    "href": "sesiones/frecuencia.html#proporciones-razones-y-tasas",
+    "title": "Medidas de Frecuencia",
+    "section": "Proporciones, Razones y Tasas",
+    "text": "Proporciones, Razones y Tasas\n\nEn bioestadística, la frecuencia de los eventos de salud se cuantifica mediante tres medidas fundamentales:\n\nProporciones: Expresan la frecuencia de un evento en relación a la población total susceptible. El denominador contiene al numerador.\nRazones: Cociente entre dos números donde el denominador no contiene al numerador (uno con la característica y otro sin ella).\nTasas: Miden la ocurrencia de un evento por unidad de cambio de otra variable (usualmente tiempo) en relación a la población en riesgo. El denominador contiene al numerador."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#requisitos-de-una-escala",
+    "href": "sesiones/frecuencia.html#requisitos-de-una-escala",
+    "title": "Medidas de Frecuencia",
+    "section": "Requisitos de una Escala",
+    "text": "Requisitos de una Escala\nPara que la repartición o distribución de datos sea válida, la escala debe cumplir dos requisitos esenciales:\n\nExhaustiva: El número de clases debe garantizar que todos los elementos de la población puedan ser clasificados.\nExcluyente: No debe existir duda sobre en qué clase incluir cada elemento; cada dato pertenece a un solo intervalo."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#intervalos-de-clase",
+    "href": "sesiones/frecuencia.html#intervalos-de-clase",
+    "title": "Medidas de Frecuencia",
+    "section": "Intervalos de Clase",
+    "text": "Intervalos de Clase\nLas categorías de las escalas cuantitativas se denominan intervalos de clase.\n\n\nTipos de Intervalos\n\nCerrados: Límites definidos para números enteros (ej. [10 – 20]).\nAbiertos: Utilizados para variables continuas, donde el límite superior no se incluye (ej. [10 – 20)).\n\n\nConceptos Clave\n\nAmplitud (A): Diferencia entre límite superior e inferior.\nMarca de Clase: Punto medio del intervalo que lo representa para cálculos."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#procedimiento-estadístico",
+    "href": "sesiones/frecuencia.html#procedimiento-estadístico",
+    "title": "Medidas de Frecuencia",
+    "section": "Procedimiento Estadístico",
+    "text": "Procedimiento Estadístico\n\nPara construir intervalos de igual amplitud, se siguen estos pasos:\n\nRango o Recorrido (R): Diferencia entre el valor máximo y el mínimo (\\(R = X_{max} - X_{min}\\)).\nNúmero de Intervalos (K): Si no se indica, se usa la Regla de Sturges: \\[K = 1 + 3,322 \\times \\log(n)\\] Donde \\(n\\) es el número total de datos.\nAmplitud (A): Se divide el rango por el número de intervalos (\\(A = R / K\\))."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#ejemplo-pesos-de-adolescentes",
+    "href": "sesiones/frecuencia.html#ejemplo-pesos-de-adolescentes",
+    "title": "Medidas de Frecuencia",
+    "section": "Ejemplo: Pesos de Adolescentes",
+    "text": "Ejemplo: Pesos de Adolescentes\nSe analiza el peso de 20 adolescentes (Rango: 174 - 150 = 24). Con \\(K \\approx 5\\), la amplitud es \\(A = 5\\).\n\n\nEnteros (Cerrados)\n\n[150 – 154]\n[155 – 159]\n[160 – 164]\n[165 – 169]\n[170 – 174]\n\n\nContinuos (Abiertos)\n\n[150 – 155)\n[155 – 160)\n[160 – 165)\n[165 – 170)\n[170 – 174]"
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#organización-de-los-datos",
+    "href": "sesiones/frecuencia.html#organización-de-los-datos",
+    "title": "Medidas de Frecuencia",
+    "section": "Organización de los Datos",
+    "text": "Organización de los Datos\nAgrupar datos permite construir tablas que resumen la información:\n\nFrecuencia Absoluta (\\(f\\)): Cantidad de veces que aparece un valor.\nFrecuencia Acumulada (\\(F\\)): Suma progresiva de las frecuencias absolutas.\nFrecuencia Relativa: Proporción de elementos en una clase (\\(f/n\\)).\nFrecuencia Porcentual: Porcentaje de elementos (\\(f_{relativa} \\times 100\\%\\))."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#ejercicio-práctico-construcción-de-tabla-de-frecuencias",
+    "href": "sesiones/frecuencia.html#ejercicio-práctico-construcción-de-tabla-de-frecuencias",
+    "title": "Medidas de Frecuencia",
+    "section": "Ejercicio Práctico: Construcción de Tabla de Frecuencias",
+    "text": "Ejercicio Práctico: Construcción de Tabla de Frecuencias\n\nInstrucciones: Utilice el siguiente conjunto de datos de peso (lbs) pertenecientes a 20 adolescentes para construir una Escala Cuantitativa de igual amplitud. Deberá calcular el Rango (R), definir 5 intervalos de clase (K=5) y determinar la Amplitud (A).\nDatos Brutos (Peso en lbs)\n\n\n\n160.00\n170.54\n166.00\n150.00\n160.36\n\n\n160.20\n156.70\n151.78\n158.20\n163.20\n\n\n154.50\n152.00\n174.00\n165.80\n155.00\n\n\n154.80\n170.00\n165.90\n155.90\n156.70"
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#tabla-1-distribución-de-frecuencias-del-peso-en-adolescentes.",
+    "href": "sesiones/frecuencia.html#tabla-1-distribución-de-frecuencias-del-peso-en-adolescentes.",
+    "title": "Medidas de Frecuencia",
+    "section": "Tabla 1: Distribución de frecuencias del peso en adolescentes.",
+    "text": "Tabla 1: Distribución de frecuencias del peso en adolescentes.\n\n\n\n\n\n\n\n\n\n\n\nCategoría (Peso en lbs)\nFrecuencia Absoluta\nFrecuencia Acumulada\nProporción\nPorcentaje (%)\n\n\n\n\n[150 - 155)\n5\n5\n0.25\n25%\n\n\n[155 - 160)\n5\n10\n0.25\n25%\n\n\n[160 - 165)\n4\n14\n0.20\n20%\n\n\n[165 - 170)\n3\n17\n0.15\n15%\n\n\n[170 - 174]\n3\n20\n0.15\n15%\n\n\nTotal\n20\n-\n1.00\n100%\n\n\n\n\n\nFuente: Pesos de adolescentes en lbs extraídos de la ficha clínica Nota: El último intervalo es cerrado [170 - 174] para incluir el valor máximo de la serie."
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#ejercicio-interactivo-cálculo-de-frecuencias",
+    "href": "sesiones/frecuencia.html#ejercicio-interactivo-cálculo-de-frecuencias",
+    "title": "Medidas de Frecuencia",
+    "section": "Ejercicio Interactivo: Cálculo de Frecuencias",
+    "text": "Ejercicio Interactivo: Cálculo de Frecuencias\n\n\n\n\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em;\"&gt;1. Si en un grupo de 20 adolescentes, 5 pesan entre 150-155 lbs, ¿cuál es la frecuencia relativa (proporción)?&lt;/p&gt;`\n\n\n\n\n\n\n\nviewof q1_freq = Inputs.radio(\n  [\"0.10\", \"0.20\", \"0.25\", \"5.00\"], \n  { value: null }\n)\n\n// Pregunta 2: Requisitos\nhtml`&lt;p style=\"font-weight: bold; margin-bottom: 3px; font-size: 1em; margin-top: 20px;\"&gt;2. Si un dato puede pertenecer a dos intervalos a la vez, ¿qué requisito de la escala se está violando?&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof q2_freq = Inputs.radio(\n  [\"Exhaustividad\", \"Excluyente\", \"Amplitud\", \"Marca de clase\"], \n  { value: null}\n)\n\n\n\n\n\n\n\n\n\n\n\n\nhtml`${q1_freq === null ?\n  html`&lt;div style=\"font-style: italic; color: gray;\"&gt;Selecciona una respuesta...&lt;/div&gt;` : \n  q1_freq === \"0.25\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;¡Correcto!&lt;/b&gt; 5 dividido entre 20 es igual a 0.25.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;\"&gt;\n        &lt;b&gt;Incorrecto.&lt;/b&gt; Divide la frecuencia absoluta (5) por el total (20).&lt;/div&gt;`}`\n\n\n\n\n\n\n\nhtml`${q2_freq === null ?\n  html`&lt;div style=\"font-style: italic; color: gray; margin-top: 10px;\"&gt;Selecciona una respuesta...&lt;/div&gt;` : \n  q2_freq === \"Excluyente\" ?\n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-top: 10px;\"&gt;\n        &lt;b&gt;¡Correcto!&lt;/b&gt; Una escala debe ser excluyente para que no haya duda de dónde incluir cada elemento.&lt;/div&gt;` : \n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-top: 10px;\"&gt;\n        &lt;b&gt;Incorrecto.&lt;/b&gt; Revisa las definiciones de exhaustiva y excluyente.&lt;/div&gt;`}`"
+  },
+  {
+    "objectID": "sesiones/frecuencia.html#reflexión-final",
+    "href": "sesiones/frecuencia.html#reflexión-final",
+    "title": "Medidas de Frecuencia",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nLa correcta construcción de intervalos y el cálculo de frecuencias son el paso previo indispensable para la representación gráfica y el análisis descriptivo en salud pública."
+  },
+  {
+    "objectID": "sesiones/graficos.html#qué-es-un-gráfico-estadístico",
+    "href": "sesiones/graficos.html#qué-es-un-gráfico-estadístico",
+    "title": "Gráficos Estadísticos",
+    "section": "¿Qué es un Gráfico Estadístico?",
+    "text": "¿Qué es un Gráfico Estadístico?\n\n\n\n\n\n\n\n\n\n\n\n\n\nEs la representación en el plano de la información estadística.\nPropósito: Obtener una impresión visual global que facilite la rápida comprensión del material presentado.\nRequisitos fundamentales:\n\nSencillez y autoexplicación.\nElección adecuada según los objetivos y el nivel de medición de las variables."
+  },
+  {
+    "objectID": "sesiones/graficos.html#componentes-del-gráfico",
+    "href": "sesiones/graficos.html#componentes-del-gráfico",
+    "title": "Gráficos Estadísticos",
+    "section": "Componentes del Gráfico",
+    "text": "Componentes del Gráfico\n\nPara que un gráfico sea técnicamente correcto, debe incluir:\n\nIdentificación y Título: (Ej: Gráfico 1: Tasa de incidencia…).\nCuerpo del Gráfico: La representación visual de los datos.\nLeyenda: Para identificar categorías o grupos.\nFuentes: Origen de la información (Ej: Fuente: Tabla 1).\nNotas explicativas: Aclaraciones adicionales necesarias."
+  },
+  {
+    "objectID": "sesiones/graficos.html#una-variable-barras-y-sectores",
+    "href": "sesiones/graficos.html#una-variable-barras-y-sectores",
+    "title": "Gráficos Estadísticos",
+    "section": "Una Variable: Barras y Sectores",
+    "text": "Una Variable: Barras y Sectores\n\nPara representar frecuencias o porcentajes de una sola variable:\n\nBarras simples: Barras separadas que representan categorías. Útil para frecuencias absolutas, relativas o medidas de resumen.\nCircular o Sectores (Pastel): Círculo dividido en sectores. Se utiliza exclusivamente cuando la información se dispone en porcentaje."
+  },
+  {
+    "objectID": "sesiones/graficos.html#dos-variables-barras-múltiples-y-compuestas",
+    "href": "sesiones/graficos.html#dos-variables-barras-múltiples-y-compuestas",
+    "title": "Gráficos Estadísticos",
+    "section": "Dos Variables: Barras Múltiples y Compuestas",
+    "text": "Dos Variables: Barras Múltiples y Compuestas\n\nCuando cruzamos dos variables cualitativas o discretas:\n\nBarras múltiples: Representan datos mediante barras agrupadas. Útil para frecuencias o medidas de resumen.\nBarras compuestas: La información de una variable se representa en su totalidad en una sola barra dividida. Se prefiere cuando se trabaja con frecuencias relativas (100%)."
+  },
+  {
+    "objectID": "sesiones/graficos.html#histogramas-y-polígonos",
+    "href": "sesiones/graficos.html#histogramas-y-polígonos",
+    "title": "Gráficos Estadísticos",
+    "section": "Histogramas y Polígonos",
+    "text": "Histogramas y Polígonos\n\nPara variables en escala de intervalo o razón:\n\nHistograma de frecuencias: Barras adyacentes (sin espacio entre ellas) para representar una variable continua.\nPolígono de frecuencias: Formado por curvas. Puede representar hasta dos variables (una debe ser continua)."
+  },
+  {
+    "objectID": "sesiones/graficos.html#diagramas-de-caja",
+    "href": "sesiones/graficos.html#diagramas-de-caja",
+    "title": "Gráficos Estadísticos",
+    "section": "Diagramas de caja",
+    "text": "Diagramas de caja\n\nPara variables continuas:\n\nDiagramas de caja (Boxplot): Ideales para representar medidas de resumen como la mediana y la dispersión."
+  },
+  {
+    "objectID": "sesiones/graficos.html#variables-a-través-del-tiempo",
+    "href": "sesiones/graficos.html#variables-a-través-del-tiempo",
+    "title": "Gráficos Estadísticos",
+    "section": "Variables a través del tiempo",
+    "text": "Variables a través del tiempo\nGráfico Aritmético Simple (GAS)\nSe utiliza para representar la evolución de una variable en periodos cronológicos.\n\nEje de las abscisas (X): Se consigna el tiempo (año, mes, semana epidemiológica).\nCurvas: Cada categoría se representa por una línea.\nNota: En casos donde los ejes no ajustan bien, se puede emplear una escala semilogarítmica."
+  },
+  {
+    "objectID": "sesiones/graficos.html#guía-de-selección-de-gráficos",
+    "href": "sesiones/graficos.html#guía-de-selección-de-gráficos",
+    "title": "Gráficos Estadísticos",
+    "section": "Guía de Selección de Gráficos",
+    "text": "Guía de Selección de Gráficos\n\n\n\nEscala de Variable\nN° Variables\nGráfico Recomendado\n\n\n\n\nCualitativa / Discreta\n1\nBarras simples o Circular\n\n\nCualitativa / Discreta\n2\nBarras múltiples o Compuestas\n\n\nCuantitativa Continua\n1\nHistograma o Polígono\n\n\nMixta (1 Cont. + 1 Cualit.)\n2\nPolígono de frecuencias"
+  },
+  {
+    "objectID": "sesiones/graficos.html#ejercicio-interactivo-selección-de-gráfico",
+    "href": "sesiones/graficos.html#ejercicio-interactivo-selección-de-gráfico",
+    "title": "Gráficos Estadísticos",
+    "section": "Ejercicio Interactivo: Selección de Gráfico",
+    "text": "Ejercicio Interactivo: Selección de Gráfico\n\n\n\n\nviewof seleccion = Inputs.select(\n  [\n    \"Selecciona una opción...\",\n    \"Barras Simples\",\n    \"Circular (Pastel)\",\n    \"Histograma\",\n    \"Gráfico Aritmético Simple\"\n  ], \n  { label: \"¿Qué gráfico usarías para mostrar la 'Mortalidad Perinatal en Chile' entre 1993 y 2001?\" }\n)\n\n\n\n\n\n\n\n\n\n\nhtml`${seleccion === \"Gráfico Aritmético Simple\" ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 15px; border-radius: 8px; border: 1px solid #2c7fb8; margin-top: 20px;\"&gt;\n        &lt;b&gt;¡Correcto!&lt;/b&gt; Al tratarse de una variable medida a través del tiempo, el GAS es la opción técnica adecuada.&lt;/div&gt;` : \n  seleccion === \"Selecciona una opción...\" ? \n  html`&lt;div style=\"font-style: italic; color: gray; margin-top: 20px;\"&gt;Analiza el componente temporal de la pregunta.&lt;/div&gt;` :\n  html`&lt;div style=\"color: #a50f15; background: #fee5d9; padding: 15px; border-radius: 8px; margin-top: 20px;\"&gt;\n        &lt;b&gt;Casi...&lt;/b&gt; Recuerda que para series de tiempo buscamos representar la evolución, no solo la frecuencia actual.&lt;/div&gt;`\n}`"
+  },
+  {
+    "objectID": "sesiones/graficos.html#reflexión-final",
+    "href": "sesiones/graficos.html#reflexión-final",
+    "title": "Gráficos Estadísticos",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nEl gráfico no es un adorno del informe; es una herramienta de análisis que debe permitir una impresión visual global y una comprensión inmediata del fenómeno estudiado."
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#por-qué-probabilidades",
+    "href": "sesiones/probabilidad.html#por-qué-probabilidades",
+    "title": "Probabilidades en Medicina",
+    "section": "¿Por qué Probabilidades?",
+    "text": "¿Por qué Probabilidades?\n\nLa medicina es una ciencia de incertidumbre y un arte de probabilidad.\n\nUn diagnóstico no es una certeza absoluta, sino una hipótesis con un grado de confianza.\nLas pruebas diagnósticas (PCR, Imágenes, Laboratorio) no son perfectas; pueden fallar.\nEl razonamiento clínico utiliza la probabilidad para decidir si un tratamiento es necesario."
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#el-marco-de-referencia",
+    "href": "sesiones/probabilidad.html#el-marco-de-referencia",
+    "title": "Probabilidades en Medicina",
+    "section": "El Marco de Referencia",
+    "text": "El Marco de Referencia\n\nPara saber si un test funciona, lo comparamos con la “verdad absoluta” o Gold Standard.\n\n\n\n\n\n\n\n\nResultado del Test\nEnfermo (Realidad +)\nSano (Realidad -)\n\n\n\n\nTest Positivo (+)\nVerdadero Positivo (VP)\nFalso Positivo (FP)\n\n\nTest Negativo (-)\nFalso Negativo (FN)\nVerdadero Negativo (VN)"
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#validez-interna-sensibilidad-y-especificidad",
+    "href": "sesiones/probabilidad.html#validez-interna-sensibilidad-y-especificidad",
+    "title": "Probabilidades en Medicina",
+    "section": "Validez Interna: Sensibilidad y Especificidad",
+    "text": "Validez Interna: Sensibilidad y Especificidad\n\nSon características propias del test (no cambian según el paciente):\n\nSensibilidad (S): Capacidad del test para detectar a los enfermos.\n\n\\(S = VP / (VP + FN)\\)\n\nEspecificidad (E): Capacidad del test para detectar a los sanos.\n\n\\(E = VN / (VN + FP)\\)\n\n\n\nRegla clínica: Un test muy sensible es útil para descartar (si sale negativo, es casi seguro que no tiene la enfermedad)."
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#valores-predictivos",
+    "href": "sesiones/probabilidad.html#valores-predictivos",
+    "title": "Probabilidades en Medicina",
+    "section": "Valores Predictivos",
+    "text": "Valores Predictivos\n\nA diferencia de S y E, estos responden la pregunta del paciente: “Doctor, mi test salió positivo, ¿qué tan seguro es que esté enfermo?”\n\nValor Predictivo Positivo (VPP): Probabilidad de tener la enfermedad si el test es positivo.\nValor Predictivo Negativo (VPN): Probabilidad de estar sano si el test es negativo.\n\n\n\n\n\n\n\nImportant\n\n\nEl efecto de la Prevalencia\nA diferencia de la Sensibilidad, el VPP depende de qué tan frecuente es la enfermedad en la población."
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#caso-test-de-antígeno-en-invierno",
+    "href": "sesiones/probabilidad.html#caso-test-de-antígeno-en-invierno",
+    "title": "Probabilidades en Medicina",
+    "section": "Caso: Test de Antígeno en Invierno",
+    "text": "Caso: Test de Antígeno en Invierno\nImagina un test con 90% de Sensibilidad y 90% de Especificidad.\n\n\n\n\nviewof prev = Inputs.range([1, 50], {label: \"Prevalencia de la enfermedad (%)\", step: 1, value: 5})\n\nhtml`&lt;p style=\"font-weight: bold; margin-top: 20px;\"&gt;\nSi la prevalencia es de ${prev}%, y el test sale POSITIVO:\n&lt;/p&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvpp_calc = (0.9 * (prev/100)) / ((0.9 * (prev/100)) + (0.1 * (1 - (prev/100))))\n\nhtml`&lt;div style=\"background: #e5f5f9; padding: 20px; border-radius: 10px; border: 2px solid #2c7fb8; text-align: center;\"&gt;\n  &lt;span style=\"font-size: 1.5em; font-weight: bold; color: #2c7fb8;\"&gt;\n    Tu VPP es: ${(vpp_calc * 100).toFixed(1)}%\n  &lt;/span&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nReflexión:\nMueve el control de prevalencia. Nota cómo, si la enfermedad es rara (1%), un test positivo solo tiene un 8% de probabilidad de ser real.\n¡La mayoría de los positivos serían errores (Falsos Positivos)!"
+  },
+  {
+    "objectID": "sesiones/probabilidad.html#conclusión-para-el-futuro-médico",
+    "href": "sesiones/probabilidad.html#conclusión-para-el-futuro-médico",
+    "title": "Probabilidades en Medicina",
+    "section": "Conclusión para el Futuro Médico",
+    "text": "Conclusión para el Futuro Médico\n\n\n\n\n\n\nTip\n\n\nEl Teorema de Bayes en tu estetoscopio\nNo pidas exámenes “por si acaso”. La probabilidad de que un examen te ayude depende de tu sospecha clínica previa (Probabilidad Pre-test).\n\n\n\n\nLa medicina trata con personas, no con números, pero los números te ayudan a no cometer errores con las personas."
+  },
+  {
+    "objectID": "sesiones/tablas.html#qué-es-una-tabla-estadística",
+    "href": "sesiones/tablas.html#qué-es-una-tabla-estadística",
+    "title": "Tablas Estadísticas",
+    "section": "¿Qué es una Tabla Estadística?",
+    "text": "¿Qué es una Tabla Estadística?\n\n\n\n\n\n\n\n\n\nEs un arreglo de filas y columnas que se utiliza para presentar información de forma resumida e inteligible.\nObjetivos principales:\n\nPresentar distribuciones de frecuencias de variables cualitativas y cuantitativas.\nExponer indicadores como índices y tasas asociados a variables."
+  },
+  {
+    "objectID": "sesiones/tablas.html#estructura-fundamental",
+    "href": "sesiones/tablas.html#estructura-fundamental",
+    "title": "Tablas Estadísticas",
+    "section": "Estructura Fundamental",
+    "text": "Estructura Fundamental\nPara que una tabla sea técnica y profesional, debe contar con los siguientes elementos:\n\nPresentación: Identificación y Título.\nCuerpo de la tabla: Los datos propiamente tal.\nFuentes: Origen de la información.\nNotas explicativas: Aclaraciones adicionales."
+  },
+  {
+    "objectID": "sesiones/tablas.html#la-presentación-el-título-perfecto",
+    "href": "sesiones/tablas.html#la-presentación-el-título-perfecto",
+    "title": "Tablas Estadísticas",
+    "section": "La Presentación: El Título Perfecto",
+    "text": "La Presentación: El Título Perfecto\n\nIdentificación: Orden consecutivo (Ej: Tabla 1, Tabla 2).\nEl Título debe ser:\n\nCompleto: Debe responder a Qué, Cómo, Dónde y Cuándo.\nConciso: Escribir lo justo, eliminando artículos o preposiciones innecesarias que no aporten claridad.\n\n\nEjemplo: “Tabla 1: Defunciones por Covid-19 según edad y sexo. Chile. 2020”."
+  },
+  {
+    "objectID": "sesiones/tablas.html#anatomía-del-cuerpo-de-la-tabla",
+    "href": "sesiones/tablas.html#anatomía-del-cuerpo-de-la-tabla",
+    "title": "Tablas Estadísticas",
+    "section": "Anatomía del Cuerpo de la Tabla",
+    "text": "Anatomía del Cuerpo de la Tabla\n\nColumna Matriz: Contiene la variable principal con su escala.\nFila de Encabezamiento: Describe las distribuciones de frecuencia o medidas de resumen.\nCeldas: Intersección donde se ubican los datos específicos.\nÚltima fila: Reservada para los totales."
+  },
+  {
+    "objectID": "sesiones/tablas.html#tipos-de-tablas-según-variables",
+    "href": "sesiones/tablas.html#tipos-de-tablas-según-variables",
+    "title": "Tablas Estadísticas",
+    "section": "Tipos de Tablas según Variables",
+    "text": "Tipos de Tablas según Variables\nDependiendo del número de variables que se crucen, las tablas se clasifican en:\n\nUnidimensional: Analiza una sola variable.\nBidimensional: Relaciona dos variables.\nMultidimensional: Cruza más de dos variables simultáneamente."
+  },
+  {
+    "objectID": "sesiones/tablas.html#origen-de-los-datos-fuentes",
+    "href": "sesiones/tablas.html#origen-de-los-datos-fuentes",
+    "title": "Tablas Estadísticas",
+    "section": "Origen de los Datos (Fuentes)",
+    "text": "Origen de los Datos (Fuentes)\nEs vital declarar de dónde se extrajo la información:\n\n\n\n\n\n\n\n\nTipo\nDescripción\nEjemplos\n\n\n\n\nPrimaria\nObtenida directamente por el investigador.\nEncuestas, Cuestionarios.\n\n\nSecundaria\nDocumentos ya existentes, independientes del estudio.\nHistorias Clínicas, Certificados de defunción.\n\n\n\n\nNota Importante: En la tabla física solo se consignan Fuentes Secundarias. Las primarias se detallan en el método."
+  },
+  {
+    "objectID": "sesiones/tablas.html#evita-estos-errores-frecuentes",
+    "href": "sesiones/tablas.html#evita-estos-errores-frecuentes",
+    "title": "Tablas Estadísticas",
+    "section": "Evita estos errores frecuentes",
+    "text": "Evita estos errores frecuentes\n\n\nEn la Presentación\n\nCuadros sin identificación.\nTítulos telegráficos (muy cortos/poco claros).\nTítulos ampulosos (demasiado extensos).\n\n\nEn el Cuerpo y Fuente\n\nErrores de cálculo.\nMostrar solo porcentajes sin el número absoluto.\nNo citar la fuente secundaria.\nConsignar “Elaboración propia” como fuente."
+  },
+  {
+    "objectID": "sesiones/tablas.html#ejercicio-interactivo-anatomía-del-título",
+    "href": "sesiones/tablas.html#ejercicio-interactivo-anatomía-del-título",
+    "title": "Tablas Estadísticas",
+    "section": "Ejercicio Interactivo: Anatomía del Título",
+    "text": "Ejercicio Interactivo: Anatomía del Título\nAnalicemos el siguiente título: “Distribución de las defunciones por Covid-19 en Chile ocurridas durante el año 2020 clasificadas según sexo y edad”.\n\n\n\n\nviewof check_titulo = Inputs.checkbox(\n  [\n    \"Distribución de las\", \n    \"Ocurridas\", \n    \"Durante el año\", \n    \"Clasificadas\"\n  ], \n  { \n    label: html`&lt;b&gt;Para hacerlo conciso, deberíamos eliminar:&lt;/b&gt;`,\n    value: [] \n  }\n)\n\n\n\n\n\n\n\n\n\n\n// Feedback 1\n\nhtml`${check_titulo.length === 4 ? \n  html`&lt;div style=\"color: #2c7fb8; background: #e5f5f9; padding: 15px; border-radius: 8px; border: 1px solid #2c7fb8; margin-top: 20px;\"&gt;\n        &lt;span style=\"font-size: 1.2em;\"&gt;✅&lt;/span&gt; &lt;b&gt;¡Excelente!&lt;/b&gt; El título final sería: &lt;br&gt;\n        &lt;i&gt;\"Tabla 1: Defunciones por Covid-19 según edad y sexo. Chile. 2020\"&lt;/i&gt;&lt;/div&gt;` : \n  html`&lt;div style=\"font-style: italic; color: #666; margin-top: 20px; border-left: 3px solid #ccc; padding-left: 10px;\"&gt;\n        Selecciona las 4 opciones para limpiar el título según los requerimientos técnicos.&lt;/div&gt;`\n}`"
+  },
+  {
+    "objectID": "sesiones/tablas.html#reflexión-final",
+    "href": "sesiones/tablas.html#reflexión-final",
+    "title": "Tablas Estadísticas",
+    "section": "Reflexión Final",
+    "text": "Reflexión Final\n\n\n\n\n\n\nTip\n\n\nUna buena tabla estadística debe hablar por sí misma, permitiendo que el lector comprenda la realidad del dato sin necesidad de leer todo el informe."
+  }
+]

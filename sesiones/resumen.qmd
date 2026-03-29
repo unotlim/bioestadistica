@@ -1,0 +1,187 @@
+---
+title: "Medidas de Resumen y Posición"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Introducción y Tendencia Central
+
+---
+
+## El Concepto de Medida
+
+::: {.columns}
+
+::: {.column width="40%"}
+
+![](medida.png){fig-align="center" width="50%"}
+
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Del latín *metīri*, significa la acción de determinar la magnitud de algo.
+
+En bioestadística, utilizamos medidas para resumir un conjunto de datos en un solo valor que represente el centro de la distribución o su dispersión.
+
+**Escalas de medida involucradas:**
+
+* Nominal y Ordinal.
+
+* Intervalo y De razón.
+
+:::
+
+:::
+
+:::
+
+---
+
+## La Moda (Mo)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Es la categoría o valor que **más se repite** (frecuencia más alta).
+
+* **Escala Nominal:** Es el parámetro más relevante.
+* **Clase Modal:** Cuando los datos están agrupados, es el intervalo con mayor frecuencia.
+* **Propiedades:** Puede haber más de una moda (bimodal, multimodal) o ninguna si todos los valores son distintos.
+
+> *Ejemplo:* "Los tumores de estadio II fueron los más frecuentes (55,5%)".
+
+:::
+
+---
+
+## La Mediana (Me)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Es el valor que divide a un conjunto de datos **ordenados** en dos partes iguales (50% superior y 50% inferior).
+
+* **Cálculo:** * Si $n$ es impar: Es el valor central.
+
+    * Si $n$ es par: Es el promedio de los dos valores centrales.
+    
+* **Ventaja:** No se ve afectada por valores extremos (es una medida "robusta").
+
+:::
+---
+
+## La Media Aritmética ($\bar{X}$)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Es el centro de gravedad de la distribución. Se obtiene sumando todos los valores y dividiendo por el total de observaciones ($n$).
+
+$$\bar{X} = \frac{\sum_{i=1}^{n} X_i}{n}$$
+
+**Consideraciones críticas:**
+
+* Solo se utiliza en escalas de **intervalo o razón**.
+
+* Es **muy sensible a valores extremos** (outliers), los cuales pueden desplazar la media y dar una falsa impresión del centro de los datos.
+
+:::
+
+---
+
+# 2. Medidas de Posición (Cuantiles)
+
+---
+
+## Cuartiles y Percentiles
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Dividen la serie de datos ordenados en partes porcentuales específicas:
+
+1.  **Cuartiles (Q):** Dividen la muestra en 4 partes de 25% cada una.
+    * $Q_1$: Percentil 25.
+    * $Q_2$: Percentil 50 (**igual a la Mediana**).
+    * $Q_3$: Percentil 75.
+    
+2.  **Percentiles (P):** Dividen la muestra en 100 partes iguales. Son fundamentales para evaluar el crecimiento (tablas de peso/talla).
+
+:::
+
+---
+
+# 3. Ejercicio Práctico
+
+---
+
+## Caso: Estadía Hospitalaria
+
+Se registra la estadía (en días) de 11 pacientes:
+
+**29, 14, 11, 24, 14, 14, 28, 14, 18, 22, 14**
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+viewof input_mediana = Inputs.number({label: "1. Calcule la Mediana (datos ordenados):", placeholder: "Escriba el valor..."})
+
+viewof input_media = Inputs.number({label: "2. Calcule la Media (promedio):", step: 0.1})
+
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+html`${input_mediana === 14 ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;"><b>¡Correcto!</b> El valor central es 14.</div>` : 
+  input_mediana === null ? "" : html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">Revisa el orden de los datos.</div>`}`
+
+html`${input_media === 18.4 ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-top: 10px;"><b>¡Correcto!</b> La suma es 203, dividido por 11.</div>` : 
+  input_media === null ? "" : html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-top: 10px;">La suma total es 203.</div>`}`
+```
+:::
+
+:::
+
+:::
+
+---
+
+# 4. Resumen y Elección
+
+---
+
+## ¿Qué medida utilizar?
+
+**Distribución Simétrica**: La Media, Mediana y Moda coinciden. Se prefiere la Media.
+
+**Distribución Asimétrica**: La Media se aleja hacia la "cola" del gráfico. Se prefiere la Mediana para representar el centro de los datos.
+
+---
+
+## Reflexión Final
+
+::: {.callout-tip}
+
+Determinar la magnitud de un fenómeno de salud requiere elegir el estadístico que mejor represente la realidad. Una media sin considerar la dispersión o los valores extremos puede conducir a interpretaciones erróneas en la gestión clínica.
+
+:::

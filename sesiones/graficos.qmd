@@ -1,0 +1,440 @@
+---
+title: "Gráficos Estadísticos"
+subtitle: "Bioestadística"
+author: "Dr Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Definición y Requisitos
+
+---
+
+## ¿Qué es un Gráfico Estadístico?
+
+::: {.columns}
+
+::: {.column width="40%"}
+
+```{r}
+# 1. Simulación de datos de un brote (Casos por día de inicio de síntomas)
+# Supongamos un periodo de incubación promedio de 5 días
+set.seed(42)
+dias_del_brote <- c(rep(1, 2), rep(2, 5), rep(3, 12), rep(4, 25), 
+                    rep(5, 18), rep(6, 10), rep(7, 4), rep(8, 2))
+
+# 2. Configurar el gráfico
+# Ajustamos márgenes para que quepa bien la fuente abajo
+par(mar = c(6, 4, 4, 2)) 
+
+# 3. Crear la Curva Epidémica
+res <- hist(dias_del_brote, 
+     breaks = seq(0.5, 8.5, by = 1), # Intervalos exactos para centrar los días
+     col = "steelblue", 
+     border = "white",
+     main = "Figura 1. Casos de Enfermedad Transmitida por Alimentos (ETA)\nsegún fecha de inicio de síntomas. Antofagasta, marzo 2026",
+     xlab = "Días desde la exposición inicial",
+     ylab = "Número de Casos (n)",
+     xaxt = "n") # Quitamos el eje X para personalizarlo
+
+# 4. Personalización del eje X
+axis(1, at = 1:8, labels = paste("Día", 1:8))
+
+# 5. Indicar la Fuente (usando mtext para colocarlo fuera del área del gráfico)
+mtext("Fuente: Unidad de Epidemiología", 
+      side = 1, line = 4, adj = 0, cex = 0.8, font = 3)
+
+# 6. Opcional: Añadir la mediana del periodo de incubación
+abline(v = 4, col = "red", lwd = 2, lty = 2)
+text(4.2, 20, "Mediana de incubación", col = "red", adj = 0, cex = 0.8)
+```
+
+
+:::
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.9em; margin-top: 15px;"}
+
+Es la **representación en el plano** de la información estadística. 
+
+**Propósito:** Obtener una impresión visual global que facilite la rápida comprensión del material presentado.
+
+**Requisitos fundamentales:**
+
+* **Sencillez** y autoexplicación.
+
+* **Elección adecuada** según los objetivos y el nivel de medición de las variables.
+
+:::
+
+:::
+
+:::
+
+---
+
+## Componentes del Gráfico
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Para que un gráfico sea técnicamente correcto, debe incluir:
+
+1.  **Identificación y Título:** (Ej: Gráfico 1: Tasa de incidencia...).
+2.  **Cuerpo del Gráfico:** La representación visual de los datos.
+3.  **Leyenda:** Para identificar categorías o grupos.
+4.  **Fuentes:** Origen de la información (Ej: Fuente: Tabla 1).
+5.  **Notas explicativas:** Aclaraciones adicionales necesarias.
+
+:::
+
+---
+
+# 2. Variables Cualitativas y Discretas
+
+---
+
+## Una Variable: Barras y Sectores
+
+::: {style="font-size: 0.85em;"}
+
+Para representar frecuencias o porcentajes de una sola variable:
+
+* **Barras simples:** Barras separadas que representan categorías. Útil para frecuencias absolutas, relativas o medidas de resumen.
+
+* **Circular o Sectores (Pastel):** Círculo dividido en sectores. Se utiliza exclusivamente cuando la información se dispone en **porcentaje**.
+
+:::
+---
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+# Datos simples
+valores <- c(23, 45, 12, 30)
+nombres <- c("A", "B", "C", "D")
+
+# Crear el gráfico
+barplot(valores, 
+        names.arg = nombres, 
+        col = "skyblue", 
+        main = "Gráfico Simple",
+        xlab = "Categorías", 
+        ylab = "Frecuencia")
+```
+
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+# Datos
+valores <- c(23, 45, 12, 30)
+etiquetas <- c("A", "B", "C", "D")
+
+# Crear el gráfico
+pie(valores, 
+    labels = etiquetas, 
+    col = rainbow(length(valores)), 
+    main = "Gráfico Circular Simple")
+```
+
+:::
+
+:::
+
+---
+
+## Dos Variables: Barras Múltiples y Compuestas
+
+::: {style="font-size: 0.85em;"}
+
+Cuando cruzamos dos variables cualitativas o discretas:
+
+* **Barras múltiples:** Representan datos mediante barras agrupadas. Útil para frecuencias o medidas de resumen.
+
+* **Barras compuestas:** La información de una variable se representa en su totalidad en **una sola barra** dividida. Se prefiere cuando se trabaja con frecuencias relativas (100%).
+
+:::
+---
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+# 1. Crear los datos en una matriz
+# Cada columna representa un grupo (ej: Trimestre 1, Trimestre 2)
+# Cada fila representa una categoría (ej: Producto A, B, C)
+datos_matriz <- matrix(c(23, 45, 12, 30,  # Valores Grupo 1
+                         28, 38, 15, 25), # Valores Grupo 2
+                       nrow = 2, byrow = TRUE)
+
+# 2. Definir nombres
+colnames(datos_matriz) <- c("Cat A", "Cat B", "Cat C", "Cat D")
+rownames(datos_matriz) <- c("2023", "2024")
+
+# 3. Crear el gráfico de barras múltiples
+barplot(datos_matriz, 
+        beside = TRUE,           # TRUE para que las barras estén lado a lado
+        col = c("steelblue", "orange"), 
+        main = "Comparativa de casos por Año",
+        xlab = "Categorías", 
+        ylab = "Valores",
+        legend.text = rownames(datos_matriz), # Añade la leyenda automáticamente
+        args.legend = list(x = "topright"))
+```
+
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+# 1. Creamos la matriz de datos
+# Las columnas serán las categorías principales (Eje X)
+# Las filas serán las divisiones internas de cada barra
+datos_compuestos <- matrix(c(15, 20, 10, 25,  # Subgrupo 1 (ej: Hombres)
+                             10, 25, 15, 10), # Subgrupo 2 (ej: Mujeres)
+                           nrow = 2, byrow = TRUE)
+
+# 2. Nombrar dimensiones para la leyenda y el eje X
+colnames(datos_compuestos) <- c("Cat A", "Cat B", "Cat C", "Cat D")
+rownames(datos_compuestos) <- c("Grupo 1", "Grupo 2")
+
+# 3. Generar el gráfico de barras compuestas
+barplot(datos_compuestos, 
+        beside = FALSE,           # FALSE para que se apilen (compuestas)
+        col = c("#69b3a2", "#404080"), 
+        main = "Gráfico de Barras Compuestas",
+        xlab = "Categorías", 
+        ylab = "Valor Total Acumulado",
+        legend.text = rownames(datos_compuestos),
+        args.legend = list(x = "topright", bty = "n")) # bty="n" quita el borde de la leyenda
+```
+
+
+:::
+
+:::
+---
+
+# 3. Variables Cuantitativas Continuas
+
+---
+
+## Histogramas y Polígonos
+
+::: {style="font-size: 0.85em;"}
+
+Para variables en escala de intervalo o razón:
+
+* **Histograma de frecuencias:** Barras **adyacentes** (sin espacio entre ellas) para representar una variable continua.
+
+* **Polígono de frecuencias:** Formado por curvas. Puede representar hasta dos variables (una debe ser continua).
+
+:::
+
+---
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+# 1. Crear un conjunto de datos (ejemplo: 100 números con distribución normal)
+set.seed(123) # Para que los números aleatorios sean siempre los mismos
+datos <- rnorm(100, mean = 50, sd = 10)
+
+# 2. Crear el histograma
+hist(datos, 
+     main = "Distribución de Frecuencias",
+     xlab = "Rango de Valores",
+     ylab = "Frecuencia",
+     col = "darkseagreen", 
+     border = "white") # El borde blanco ayuda a separar visualmente las barras
+```
+
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+# 1. Crear datos aleatorios
+set.seed(123)
+datos <- rnorm(100, mean = 50, sd = 10)
+
+# 2. Guardar el histograma en una variable (sin dibujarlo aún si prefieres)
+res_hist <- hist(datos, plot = FALSE)
+
+# 3. Dibujar el histograma base
+hist(datos, 
+     main = "Histograma y Polígono de Frecuencias",
+     xlab = "Valores", 
+     ylab = "Frecuencia",
+     col = "lavender", 
+     border = "white")
+
+# 4. Añadir el polígono (usando los puntos medios 'mids' y los conteos 'counts')
+lines(res_hist$mids, res_hist$counts, 
+      type = "b",      # "b" para puntos y líneas (both)
+      pch = 19,        # Tipo de punto (círculo sólido)
+      col = "darkorchid", 
+      lwd = 2)
+```
+
+
+:::
+
+:::
+
+---
+
+## Diagramas de caja
+
+::: {style="font-size: 0.85em;"}
+
+Para variables continuas:
+
+
+* **Diagramas de caja (Boxplot):** Ideales para representar medidas de resumen como la **mediana** y la dispersión.
+
+:::
+
+---
+
+```{r}
+# 1. Crear datos de ejemplo
+# 'valor' es la variable numérica, 'grupo' es la categoría
+datos_multiples <- data.frame(
+  valor = c(rnorm(50, 40, 5), rnorm(50, 60, 8), rnorm(50, 45, 10)),
+  grupo = rep(c("Grupo A", "Grupo B", "Grupo C"), each = 50)
+)
+
+# 2. Crear el gráfico usando la sintaxis de fórmula (y ~ x)
+boxplot(valor ~ grupo, 
+        data = datos_multiples,
+        main = "Comparación entre Grupos",
+        xlab = "Categorías",
+        ylab = "Puntaje",
+        col = c("#ff9999", "#99ff99", "#9999ff"))
+```
+
+
+---
+
+## Variables a través del tiempo
+
+### Gráfico Aritmético Simple (GAS)
+
+Se utiliza para representar la evolución de una variable en periodos cronológicos.
+
+* **Eje de las abscisas (X):** Se consigna el tiempo (año, mes, semana epidemiológica).
+
+* **Curvas:** Cada categoría se representa por una línea.
+
+* *Nota:* En casos donde los ejes no ajustan bien, se puede emplear una escala semilogarítmica.
+
+---
+
+```{r}
+# 1. Crear datos de ejemplo (ej: ventas mensuales)
+meses <- 1:12
+ventas <- c(15, 18, 22, 20, 25, 30, 28, 35, 40, 38, 42, 50)
+
+# 2. Crear el gráfico de líneas
+plot(meses, ventas, 
+     type = "b",           # "l" para línea sola, "b" para puntos y línea
+     main = "Evolución Mensual de Casos",
+     xlab = "Mes", 
+     ylab = "Frecuencia",
+     col = "firebrick", 
+     lwd = 2,              # Grosor de la línea
+     pch = 16,             # Estilo del punto
+     panel.first = grid()) # Añade una rejilla detrás de la línea
+```
+
+---
+
+# 4. Resumen y Ejercicio
+
+---
+
+## Guía de Selección de Gráficos
+
+| Escala de Variable | N° Variables | Gráfico Recomendado |
+| :--- | :---: | :--- |
+| Cualitativa / Discreta | 1 | Barras simples o Circular |
+| Cualitativa / Discreta | 2 | Barras múltiples o Compuestas |
+| Cuantitativa Continua | 1 | Histograma o Polígono |
+| Mixta (1 Cont. + 1 Cualit.) | 2 | Polígono de frecuencias |
+
+---
+
+## Ejercicio Interactivo: Selección de Gráfico
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+//| echo: false
+viewof seleccion = Inputs.select(
+  [
+    "Selecciona una opción...",
+    "Barras Simples",
+    "Circular (Pastel)",
+    "Histograma",
+    "Gráfico Aritmético Simple"
+  ], 
+  { label: "¿Qué gráfico usarías para mostrar la 'Mortalidad Perinatal en Chile' entre 1993 y 2001?" }
+)
+```
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+```{ojs}
+html`${seleccion === "Gráfico Aritmético Simple" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 15px; border-radius: 8px; border: 1px solid #2c7fb8; margin-top: 20px;">
+        <b>¡Correcto!</b> Al tratarse de una variable medida a través del tiempo, el GAS es la opción técnica adecuada.</div>` : 
+  seleccion === "Selecciona una opción..." ? 
+  html`<div style="font-style: italic; color: gray; margin-top: 20px;">Analiza el componente temporal de la pregunta.</div>` :
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 15px; border-radius: 8px; margin-top: 20px;">
+        <b>Casi...</b> Recuerda que para series de tiempo buscamos representar la evolución, no solo la frecuencia actual.</div>`
+}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+
+## Reflexión Final
+
+::: {.callout-tip}
+
+
+El gráfico no es un adorno del informe; es una herramienta de análisis que debe permitir una impresión visual global y una comprensión inmediata del fenómeno estudiado.
+
+:::

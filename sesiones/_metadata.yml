@@ -1,0 +1,7 @@
+# sesiones/_metadata.yml
+format:
+  revealjs:
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false

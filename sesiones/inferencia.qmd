@@ -1,0 +1,1344 @@
+---
+title: "Estadística Inferencial"
+subtitle: "Bioestadística"
+author: "Dr. Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. Conceptos y Distribución Normal
+
+---
+
+## Población y Muestra
+
+En epidemiología, la población se caracteriza por poseer determinadas propiedades sociodemográficas y clínicas.
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+* **Población:** Hace referencia a todas las unidades en estudio. Puede ser finita o infinita.
+
+* **El Problema:** Medir el valor verdadero de un parámetro en toda la población no es práctico.
+
+* **La Solución:** Medir el valor observado (estadígrafo) en una muestra.
+
+:::
+
+:::
+
+::: {.column width="40%"}
+
+![](poblacion.png){fig-align="center" width="50%"}
+:::
+
+:::
+
+---
+
+## El Proceso de Muestreo
+
+Para obtener resultados válidos, debemos seguir una ruta lógica en la selección de los sujetos:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+1.  **Definir Población Objetivo-Blanco (Universo):** Características clínicas y sociodemográficas.
+
+2.  **Identificar la Población Accesible:** Definición desde el marco geográfico y temporal.
+
+3.  **Determinar Técnica de Selección:** ¿Cómo elegiremos a los sujetos?
+
+4.  **Estimar el Tamaño de la Muestra:** ¿A cuántos necesitamos?
+
+:::
+
+---
+
+# A. Muestreo Probabilístico
+
+---
+
+## Características Fundamentales
+
+El muestreo probabilístico es el estándar de oro para la representatividad:
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+* **Probabilidad Estimada:** Se conoce de antemano la posibilidad de selección.
+
+* **Aleatoriedad:** Cada unidad tiene la misma probabilidad definida de ser seleccionada.
+
+* **Independencia:** La elección de una unidad no influye en las demás.
+
+* **Representatividad:** Es representativo de la población por definición.
+
+:::
+
+
+---
+
+## Tipos de Muestreo Probabilístico (I)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+### Aleatorio Simple
+
+Sorteo aleatorio de sujetos o individuos de una lista completa.
+
+### Aleatorio Sistemático
+
+Se selecciona el primer sujeto de forma aleatoria y los demás mediante un **coeficiente de elevación** ($k = N/n$).
+
+:::
+
+---
+
+## Tipos de Muestreo Probabilístico (II)
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+### Aleatorio Estratificado
+
+Divide la población en subgrupos (estratos) para balancear la muestra (ej. por sexo o edad).
+
+### Cluster o Conglomerado
+
+La unidad de análisis son grupos (hospitales, colegios). Son excluyentes y pueden ser polietápicos.
+
+:::
+
+---
+
+# B. Muestreo No Probabilístico
+
+---
+
+## Limitaciones y Tipos
+
+En este método, la probabilidad de ser elegido no es igual para todos los sujetos.
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+* **Consecutivo:** Se reclutan todos los sujetos que cumplen criterios en un tiempo dado.
+
+* **Por Conveniencia:** Sujetos fácilmente accesibles (ej. voluntarios).
+
+* **Por Cuotas:** Similar al estratificado, pero la selección final no es aleatoria.
+
+:::
+
+> **Nota:** Estos métodos tienen un mayor riesgo de **sesgo de selección**.
+
+---
+
+## La Distribución Normal
+
+Es simétrica en torno a su media, donde la media, mediana y moda son iguales.
+
+```{r}
+#| echo: false
+#| fig-height: 4
+library(ggplot2)
+x <- seq(-4, 4, length.out = 200)
+y <- dnorm(x)
+df <- data.frame(x, y)
+ggplot(df, aes(x, y)) +
+  geom_line(color = "#2c7fb8", size = 1.2) +
+  geom_area(aes(x = ifelse(x > -1.96 & x < 1.96, x, NA)), fill = "#2c7fb8", alpha = 0.3) +
+  theme_minimal() +
+  labs(title = "Distribución Normal Estándar", subtitle = "95% de probabilidad entre ±1.96 DE ")
+
+```
+
+---
+
+## ¿Qué es un Intervalo de Confianza (IC)?
+
+::: {.columns}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: {.column width="50%"}
+
+### Definición y Función [2, 3, 4]
+
+- Da un **rango de valores posibles** para el parámetro de interés.
+
+- Refleja la **incertidumbre** originada por el proceso de aleatorización.
+
+- Permite estimar el valor real (inaccesible) de la población a partir de la muestra.
+
+- Se basa en el **Teorema Central del Límite**.
+
+### Fórmula (al 95%)
+
+$$IC_{95\%} = m \pm 1,96 \frac{s}{\sqrt{n}}$$
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| fig-height: 5
+library(ggplot2)
+
+# Configuración de datos para la curva normal
+x <- seq(-4, 4, length.out = 1000)
+y <- dnorm(x)
+df <- data.frame(x, y)
+
+# Gráfico que combina la distribución y los niveles de confianza
+ggplot(df, aes(x, y)) +
+  # Curva de distribución de medias
+  geom_line(color = "#2c3e50", size = 1) +
+  # Línea central (media m)
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  
+  # Representación de los niveles de confianza (barras horizontales)
+  # 90% (z = 1.645)
+  annotate("segment", x = -1.645, xend = 1.645, y = 0.05, yend = 0.05, size = 1.2, color = "#e67e22") +
+  annotate("text", x = -2.2, y = 0.05, label = "90%", fontface = "bold") +
+  
+  # 95% (z = 1.96)
+  annotate("segment", x = -1.96, xend = 1.96, y = 0.12, yend = 0.12, size = 1.2, color = "#2980b9") +
+  annotate("text", x = -2.5, y = 0.12, label = "95%", fontface = "bold") +
+  
+  # 99% (z = 2.576)
+  annotate("segment", x = -2.576, xend = 2.576, y = 0.19, yend = 0.19, size = 1.2, color = "#27ae60") +
+  annotate("text", x = -3.2, y = 0.19, label = "99%", fontface = "bold") +
+  
+  # Etiquetas de ejes
+  labs(
+    title = "Distribución de las Medias y Niveles de IC",
+    subtitle = "Basado en el Teorema Central del Límite",
+    x = "Media de la muestra (m)",
+    y = "Densidad"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold", size = 16)
+  ) +
+  # Marcar el error estándar (ee)
+  annotate("text", x = 0.2, y = -0.01, label = "μ (población)") +
+  annotate("segment", x = 0, xend = 1, y = 0.25, yend = 0.25, arrow = arrow(length = unit(0.2, "cm"))) +
+  annotate("text", x = 0.5, y = 0.27, label = "ee = s/√n")
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Interpretación del Nivel (1 - $\alpha$) [4, 7]
+
+### El concepto de "Tasa de Éxito"
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+No es la probabilidad de que **este** intervalo específico contenga el valor. Es la confianza en el **método**.
+
+* **Frecuentismo:** Si repitiéramos el muestreo 100 veces, aproximadamente 95 intervalos contendrían a $\mu$.
+
+* **Precisión vs. Confianza:** * $\uparrow$ Confianza (99%) = $\uparrow$ Amplitud del IC.
+
+    * $\uparrow$ Tamaño muestral ($n$) = $\downarrow$ Amplitud del IC.
+
+:::
+
+---
+
+## Evaluación: Intervalos de Confianza [7]
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: {.columns}
+
+::: {.column width="60%"}
+```{ojs}
+//| echo: false
+
+// Pregunta 1: Interpretación Correcta
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.85em;">1. Según el ejercicio, ¿cuál es la interpretación correcta del IC 95% (160, 210) mg/dL?</p>`
+viewof q1_ic = Inputs.radio(
+  [
+    "El 95% de los estudiantes tienen entre 160 y 210 mg/dL", 
+    "Estamos 95% seguros de que el intervalo contiene la media poblacional", 
+    "Hay un 95% de probabilidad de que la próxima media sea igual", 
+    "El intervalo muestra la distribución de la muestra"
+  ], 
+  { value: null }
+)
+
+// Pregunta 2: El rol del Nivel de Confianza
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.85em; margin-top: 20px;">2. Si aumentamos la confianza al 99% con los mismos datos, ¿qué sucede con el intervalo?</p>`
+viewof q2_ic = Inputs.radio(
+  ["Se vuelve más estrecho", "Se mantiene igual", "Se vuelve más ancho", "La media se desplaza"], 
+  { value: null}
+)
+
+// Pregunta 3: Error conceptual común
+html`<p style="font-weight: bold; margin-bottom: 3px; font-size: 0.85em; margin-top: 20px;">3. ¿Qué representa el valor 1,96 en la fórmula del IC al 95%?</p>`
+viewof q3_ic = Inputs.radio(
+  ["La desviación estándar de la muestra", "El error estándar", "El valor crítico Z para esa confianza", "El tamaño de la muestra"], 
+  {value: null}
+)
+```
+:::
+
+::: {.column width="40%"}
+```{ojs}
+//| echo: false
+
+// Lógica Q1: Interpretación
+html`${q1_ic === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 1...</div>` : 
+  q1_ic === "Estamos 95% seguros de que el intervalo contiene la media poblacional" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - ¡Correcto!</b> El IC estima el parámetro poblacional (μ), no la distribución de individuos.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q1 - Incorrecto.</b> Recuerda: el IC no describe registros individuales ni probabilidades de futuras muestras.</div>`}`
+
+// Lógica Q2: Ancho del intervalo
+html`${q2_ic === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 2...</div>` : 
+  q2_ic === "Se vuelve más ancho" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - ¡Correcto!</b> A mayor nivel de confianza, necesitamos un rango más amplio para asegurar que "atrapamos" la media.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        <b>Q2 - Incorrecto.</b> Para estar "más seguros", el margen de error debe aumentar.</div>`}`
+
+// Lógica Q3: Valor Z
+html`${q3_ic === null ? 
+  html`<div style="font-style: italic; color: gray;">Selecciona la respuesta 3...</div>` : 
+  q3_ic === "El valor crítico Z para esa confianza" ? 
+  html`<div style="color: #2c7fb8; background: #e5f5f9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - ¡Correcto!</b> 1,96 es el valor de la distribución normal que deja 2.5% en cada cola.</div>` : 
+  html`<div style="color: #a50f15; background: #fee5d9; padding: 10px; border-radius: 5px;">
+        <b>Q3 - Incorrecto.</b> El 1,96 multiplica al error estándar para definir el margen de error.</div>`}`
+```
+
+:::
+
+:::
+
+:::
+
+---
+
+## Interpretación Clínica de un IC [2]
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Supongamos que queremos comparar el efecto de un nuevo fármaco broncodilatador con el del tratamiento actual, para lo cual medimos la diferencia de efecto de los dos sobre las pruebas de función respiratoria, asumiendo como clínicamente importantes diferencias del efecto superiores al 10%.
+
+:::
+
+::: columns
+
+::: {.column width="45%"}
+
+![](broncodilatador.png){fig-align="center" width="90%"}
+
+::: {.callout-important}
+
+Se asume que una diferencia **clínicamente importante** debe ser superior al **10%**.
+
+:::
+
+:::
+
+::: {.column width="55%"}
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+A continuación se evalúa la relación entre el IC y el umbral del 10%:
+
+* **Estudio A:** Sin significación estadística (el IC incluye el valor nulo) ni importancia clínica (el IC no alcanza el 10%).
+
+* **Estudio B:** **No es estadísticamente significativo** (cruza el cero), pero el extremo superior del IC supera el 10%, sugiriendo que *podría* ser clínicamente importante en una muestra mayor.
+
+* **Estudio C:** Alcanza significación estadística (no toca el cero), pero su impacto clínico es **mínimo** (todo el IC está por debajo del umbral del 10%).
+
+* **Estudio D:** El escenario ideal. Es tanto **estadísticamente significativo** como **clínicamente importante** (todo el IC está por encima del 10%).
+
+:::
+
+:::
+
+:::
+
+---
+
+## Resumen de Interpretación
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+| Estudio | Sig. Estadística | Importancia Clínica | Conclusión Terapéutica |
+|:---:|:---:|:---:|:---|
+| **A** | No | No | Fármaco ineficaz. |
+| **B** | No | Potencial | Estudio inconcluyente (falta potencia). |
+| **C** | Sí | No | Efecto real, pero irrelevante para el paciente. |
+| **D** | Sí | Sí | **Fármaco recomendado.** |
+
+:::
+
+---
+
+## Reducción Absoluta de Riesgo (RAR) [1]
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+**Ejemplo 2:** Comparación de una Droga A vs Droga B en la prevención de eventos, mediante una tabla de contingencia de 2x2.
+
+:::
+
+::: columns
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+### Tabla de Contingencia
+
+| Tratamiento | Sí (Evento) | No (Evento) | Total |
+|-------------|:-----------:|:-----------:|:-----:|
+| Droga A     | 10          | 250         | 260   |
+| Droga B     | 42          | 480         | 522   |
+| **Total** | **52** | **730** | **782** |
+
+<br>
+
+
+### Fórmula del IC para RAR
+$$IC_{95\%} = \text{RAR} \pm 1,96 \times \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}$$
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+### Cálculos y Resultados
+
+::: {.callout-note appearance="simple"}
+
+## Estimador Puntual
+$$RAR = \frac{42}{522} - \frac{10}{260} = 0,080 - 0,038$$
+**RAR = 0,042 (4,2%)**
+:::
+
+
+<br>
+
+### Interpretación Final
+
+::: {style="background-color: #e5f5f9; padding: 20px; border-radius: 10px; border: 1px solid #2c7fb8; text-align: center;"}
+
+**IC 95%: 0,9% a 7,5%**
+
+:::
+
+::: {style="font-size: 0.65em; margin-top: 20px;"}
+
+*Como el intervalo no incluye el 0 (valor nulo), existe una diferencia estadísticamente significativa a favor de la Droga A.*
+
+:::
+
+:::
+
+:::
+
+:::
+
+---
+
+## Verificación de Parámetros (R)
+
+```{r}
+#| echo: true
+#| eval: true
+
+# Datos de la tabla
+e1 <- 10; n1 <- 260  # Droga A
+e2 <- 42; n2 <- 522  # Droga B
+
+# Proporciones
+p1 <- e1/n1
+p2 <- e2/n2
+
+# RAR e IC
+rar <- p2 - p1
+ee <- sqrt((p1*(1-p1)/n1) + (p2*(1-p2)/n2))
+ic_inf <- (rar - 1.96 * ee) * 100
+ic_sup <- (rar + 1.96 * ee) * 100
+
+cat("RAR:", round(rar*100, 1), "%\n")
+cat("IC 95%:", round(ic_inf, 1), "% a", round(ic_sup, 1), "%")
+```
+
+
+---
+
+## Interpretación del RAR: El Umbral Clínico [1]
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="40%"}
+
+
+### Análisis del Caso
+
+Estudio hipotético con beneficio estadístico significativo ($p < 0,05$):
+
+* **RAR observado:** 4,2%
+
+* **IC 95%:** [0,9% a 7,5%]
+
+* **Umbral de recomendación:** 3,0% (Beneficio mínimo necesario).
+
+**Conclusión:**
+
+Aunque el efecto es real (el IC no toca el 0%), el límite inferior (0,9%) cae por debajo del umbral terapéutico.
+
+**No se recomienda la terapia** con total seguridad.
+
+
+:::
+
+::: {.column width="60%"}
+
+```{r}
+#| fig-align: center
+#| fig-height: 5
+library(ggplot2)
+
+# Datos del estudio
+rar_puntual <- 4.2
+ic_inf <- 0.9
+ic_sup <- 7.5
+umbral <- 3.0
+
+# Crear el gráfico
+ggplot() +
+  # Área de beneficio insuficiente (bajo el umbral)
+  annotate("rect", xmin = 0, xmax = umbral, ymin = -Inf, ymax = Inf, 
+           fill = "#fee5d9", alpha = 0.5) +
+  # Línea de efecto nulo
+  geom_vline(xintercept = 0, linetype = "dashed", color = "black", size = 1) +
+  # Línea de umbral clínico
+  geom_vline(xintercept = umbral, linetype = "solid", color = "#e31a1c", size = 1.2) +
+  # El intervalo de confianza
+  geom_errorbarh(aes(y = 1, xmin = ic_inf, xmax = ic_sup), 
+                 height = 0.2, color = "#2c7fb8", size = 1.5) +
+  # Punto del estimador puntual
+  geom_point(aes(y = 1, x = rar_puntual), color = "#2c7fb8", size = 5) +
+  # Etiquetas
+  annotate("text", x = 0.2, y = 1.5, label = "Efecto Nulo", angle = 90, size = 4) +
+  annotate("text", x = umbral + 0.2, y = 1.5, label = "Umbral Clínico (3%)", 
+           color = "#e31a1c", angle = 90, size = 5, fontface = "bold") +
+  annotate("text", x = 1.5, y = 0.7, label = "Zona de Incertidumbre\nClínica", color = "#a50f15") +
+  scale_x_continuous(breaks = c(0, 0.9, 3, 4.2, 7.5), limits = c(-1, 9)) +
+  labs(title = "Relación entre IC 95% y Umbral Terapéutico",
+       subtitle = "El IC cruza el umbral: Beneficio estadístico pero relevancia clínica dudosa",
+       x = "Reducción Absoluta de Riesgo (RAR %)",
+       y = "") +
+  theme_minimal() +
+  theme(axis.text.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold", size = 18))
+```
+:::
+
+:::
+
+:::
+
+---
+
+
+## Ausencia de Significancia Estadística
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="40%"}
+
+### Escenario: No Efecto
+
+* **Estimador Puntual (RAR):** 2,8%
+
+* **Intervalo de Confianza:** Incluye el 0.
+
+**Interpretación:**
+
+Aunque el punto muestra un beneficio (2,8%), el IC intercepta la línea del **no efecto**. 
+
+Es estadísticamente posible que el valor real sea **daño** (un RAR negativo). 
+
+> No hay evidencia suficiente para afirmar que el fármaco funciona.
+
+:::
+
+::: {.column width="60%"}
+
+```{r}
+#| fig-align: center
+library(ggplot2)
+
+ggplot() +
+  geom_vline(xintercept = 0, linetype = "dashed", size = 1.2, color = "red") +
+  geom_errorbarh(aes(y = 1, xmin = -1.5, xmax = 5.5), height = 0.2, color = "#7f8c8d", size = 1.5) +
+  geom_point(aes(y = 1, x = 2.8), color = "#2c3e50", size = 5) +
+  annotate("text", x = 0, y = 1.5, label = "Línea de No Efecto (0)", color = "red", angle = 90, vjust = -0.5) +
+  annotate("text", x = -1, y = 0.8, label = "Posible Daño", color = "#c0392b") +
+  scale_x_continuous(limits = c(-3, 7)) +
+  labs(title = "Estudio No Significativo", x = "RAR (%)", y = "") +
+  theme_minimal() + theme(axis.text.y = element_blank(), panel.grid.minor = element_blank())
+```
+
+:::
+
+:::
+
+:::
+
+
+---
+
+## Beneficio Clínico Demostrado
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="40%"}
+
+### Escenario: Éxito Terapéutico
+
+* **Umbral de Recomendación:** RAR > 0,5%
+
+* **Límite Inferior del IC:** 0,9%
+
+**Interpretación:**
+
+El estudio es estadísticamente significativo (no toca el 0) y su beneficio mínimo (0,9%) supera el umbral clínico (0,5%).
+
+> Existe evidencia sólida y suficiente para recomendar la terapia, ya que incluso en el peor escenario, el beneficio es relevante.
+:::
+
+::: {.column width="60%"}
+
+```{r}
+#| fig-align: center
+ggplot() +
+  annotate("rect", xmin = 0.5, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "#e5f5f9", alpha = 0.5) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = 0.5, color = "#27ae60", size = 1.2) +
+  geom_errorbarh(aes(y = 1, xmin = 0.9, xmax = 4.5), height = 0.2, color = "#2980b9", size = 1.5) +
+  geom_point(aes(y = 1, x = 2.5), color = "#2980b9", size = 5) +
+  annotate("text", x = 0.5, y = 1.5, label = "Umbral (0,5%)", color = "#27ae60", angle = 90, vjust = -0.5) +
+  scale_x_continuous(limits = c(-1, 6)) +
+  labs(title = "Estudio Clínicamente Significativo", x = "RAR (%)", y = "") +
+  theme_minimal() + theme(axis.text.y = element_blank())
+```
+
+:::
+
+:::
+
+:::
+
+
+---
+
+## Daño Clínico Significativo
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="40%"}
+
+* **Escenario:** Rechazo Terapéutico
+
+* **Contexto:** El fármaco aumenta el riesgo (RAR negativo).
+
+**Límite Superior del IC:** No intercepta el umbral de daño mínimo.
+
+**Interpretación:**
+
+El estudio informa un daño estadístico significativo. El beneficio mínimo demostrado es tan bajo (o el daño es tan alto) que se sitúa lejos de cualquier umbral aceptable.
+
+> Se debe rechazar la terapia. El riesgo es real y su magnitud es clínicamente inaceptable.
+
+:::
+
+::: {.column width="60%"}
+
+```{r}
+#| fig-align: center
+ggplot() +
+  annotate("rect", xmin = -Inf, xmax = -0.5, ymin = -Inf, ymax = Inf, fill = "#fee5d9", alpha = 0.5) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_vline(xintercept = -0.5, color = "#e31a1c", size = 1.2) +
+  geom_errorbarh(aes(y = 1, xmin = -5.0, xmax = -1.2), height = 0.2, color = "#c0392b", size = 1.5) +
+  geom_point(aes(y = 1, x = -3.1), color = "#c0392b", size = 5) +
+  annotate("text", x = -0.5, y = 1.5, label = "Umbral de Daño", color = "#e31a1c", angle = 90, vjust = 1.5) +
+  scale_x_continuous(limits = c(-7, 2)) +
+  labs(title = "Daño Estadístico y Clínico", x = "RAR (%)", y = "") +
+  theme_minimal() + theme(axis.text.y = element_blank())
+```
+:::
+
+:::
+
+:::
+
+
+---
+
+
+## Test de hipótesis [9]
+
+<hr style="border: 0; border-top: 1px solid #999; margin-top: -15px; margin-bottom: 50px;">
+
+::: {style="font-size: 0.9em; line-height: 1.8; color: #333;"}
+
+**Hipótesis:** Afirmación acerca de una o más poblaciones (acerca de un parámetro).
+
+<br>
+
+::: {style="display: flex; justify-content: space-between; width: 60%; margin: 0 auto;"}
+
+**Nula** <span>$H_0: p_A = p_B$</span>
+
+**Alternativa** <span>$H_A: p_A \neq p_B$</span>
+
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; margin-top: 40px;"}
+
+$$\text{Estadística de prueba} = \frac{\text{estadística relevante} - \text{parámetro supuesto}}{\text{error estándar de la estadística relevante}}$$
+
+:::
+
+:::
+
+
+---
+
+## Conceptos Clave del Test
+
+::: columns
+
+::: {.column width="50%"}
+
+### $H_0$ (Nula)
+
+Es la hipótesis de "no diferencia". Se asume verdadera hasta que la evidencia (los datos) demuestre lo contrario.
+
+:::
+
+::: {.column width="50%"}
+
+### $H_A$ (Alternativa)
+
+Es la hipótesis del investigador. En este caso, es **bilateral** ($p_A \neq p_B$), buscando cualquier diferencia en cualquier dirección.
+
+:::
+
+:::
+
+> El **valor p** resultante nos indicará la probabilidad de obtener nuestra estadística de prueba si la $H_0$ fuera realmente cierta.
+
+
+---
+
+## Errores y Significancia Estadística
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="50%"}
+
+### Conceptos Fundamentales
+
+* **Nivel de significancia ($\alpha$):** Probabilidad de rechazar $H_0$ cuando es verdadera. 
+  *Valores frecuentes: 0,01, 0,05 y 0,1.*
+
+* **Valor de p:** Probabilidad de obtener, cuando $H_0$ es verdadera, un valor de estadístico de prueba tan extremo como o más extremo que el calculado en la realidad.
+
+:::
+
+::: {.column width="50%"}
+
+### Matriz de Decisión
+
+| Condición Real | Decisión: No Rechazar $H_0$ | Decisión: Rechazar $H_0$ |
+|:---:|:---:|:---:|
+| **$H_0$ es Verdadera** | Decisión Correcta | **Error Tipo I** ($\alpha$) |
+| **$H_0$ es Falsa** | **Error Tipo II** ($\beta$) | Decisión Correcta (Potencia) |
+
+<br>
+
+> **Error Tipo I:** Rechazar una $H_0$ que es verdadera.
+
+> **Error Tipo II:** Aceptar (no rechazar) una $H_0$ que es falsa.
+:::
+
+:::
+
+:::
+
+
+---
+
+## Interpretación del Valor p
+
+
+
+::: {.callout-tip}
+
+## Regla de Oro
+Si el **valor p $\leq \alpha$**, los resultados son estadísticamente significativos y procedemos a **rechazar la hipótesis nula**.
+
+:::
+
+*El valor p mide la compatibilidad de los datos observados con la hipótesis nula.*
+
+*Un valor p pequeño indica que los datos son poco probables bajo el supuesto de que no hay efecto ($H_0$).*
+
+---
+
+## ¿Qué se puede comparar en la hipótesis? [6]
+
+<hr style="border: 0; border-top: 1px solid #999; margin-top: -15px; margin-bottom: 40px;">
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+::: columns
+
+::: {.column width="50%"}
+
+### 1. Medidas de Efecto
+
+*Suelen utilizarse en estudios de asociación y ensayos clínicos para evaluar impacto.*
+
+* **Riesgo Relativo (RR)**
+* **Odds Ratio (OR)**
+* **Reducción Absoluta de Riesgo (RAR)**
+* **Reducción Relativa de Riesgo (RRR)**
+* **Número Necesario a Tratar (NNT)**
+
+:::
+
+::: {.column width="50%"}
+
+### 2. Parámetros Tradicionales
+
+*Fundamentales para la descripción de poblaciones y comparaciones básicas.*
+
+* **Media** ($\mu$)
+* **Proporción** ($p$)
+* **Varianza** ($\sigma^2$)
+* **Diferencia de Medias** ($\mu_1 - \mu_2$)
+
+:::
+
+:::
+
+:::
+
+---
+
+## Relación entre Datos y Test
+
+
+
+::: {style="font-size: 0.8em; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 5px solid #2c3e50;"}
+
+**Nota Clínica:** Mientras que los **parámetros tradicionales** nos dicen *si hay una diferencia*, las **medidas de efecto** (especialmente el RAR y NNT) nos dicen *qué tan importante* es esa diferencia para la práctica médica real.
+
+:::
+
+
+---
+
+## Diagrama de Decisión para Variables Categóricas [8]
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+La siguiente tabla proporciona una guía visual para seleccionar la prueba estadística adecuada al analizar datos categóricos (cuentas) en una tabla de contingencia de 2x2, basándose en si los datos son pareados o no pareados.
+
+| Tipo de Dato | Relación | Prueba Estadística |
+|--------------|----------|-------------------|
+| **Categórico** | Pareado | **McNemar** |
+| **Categórico** | No Pareado | **Fisher Exacto** / **Chi-cuadrado** |
+
+:::
+
+
+---
+
+## Flujo de Decisión para Variables Continuas [8]
+
+Al analizar datos cuantitativos, el primer paso es determinar si los datos siguen una distribución normal (Pruebas Paramétricas) o no (Pruebas No Paramétricas).
+
+---
+
+## 1. Pruebas Paramétricas
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+*Se utilizan cuando los datos cumplen con los supuestos de normalidad y homocedasticidad.*
+
+### **Diseño Pareado** (Muestras dependientes)
+
+* **2 grupos:** Prueba t de Student para muestras pareadas.
+* **> 2 grupos:** ANOVA (Análisis de Varianza) para medidas repetidas.
+
+### **Diseño No Pareado** (Muestras independientes)
+
+* **2 grupos:** Prueba t de Student para muestras independientes.
+* **> 2 grupos:** ANOVA (Análisis de Varianza) de una vía.
+
+:::
+---
+
+## 2. Pruebas No Paramétricas
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+*Se utilizan cuando los datos no siguen una distribución normal o el tamaño de muestra es muy pequeño.*
+
+### **Diseño Pareado** (Muestras dependientes)
+
+* **2 grupos:** Prueba de rangos con signo de **Wilcoxon**.
+* **> 2 grupos:** Prueba de **Friedman**.
+
+### **Diseño No Pareado** (Muestras independientes)
+
+* **2 grupos:** Prueba **U de Mann-Whitney** (o suma de rangos de Wilcoxon).
+* **> 2 grupos:** Prueba de **Kruskal-Wallis**.
+
+:::
+
+---
+
+## Nota sobre la elección
+
+::: {.callout-important}
+
+Recuerda realizar siempre una prueba de normalidad (como Shapiro-Wilk) antes de decidir entre el camino paramétrico o no paramétrico.
+
+:::
+
+---
+
+## Ejercicio de Ejemplo [9]
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Se requiere conocer la concentración media de una enzima en una determinada población. **¿Puede concluirse que la concentración media es distinta de 25?**
+
+### 1. Datos del Problema
+
+* **Hipótesis Nula ($H_0$):** $\mu = 25$
+* **Hipótesis Alternativa ($H_A$):** $\mu \neq 25$ (Prueba de dos colas)
+* **Tamaño de muestra ($n$):** 10
+* **Promedio muestral ($\bar{x}$):** 22
+* **Varianza conocida ($\sigma^2$):** 45
+* **Nivel de significancia ($\alpha$):** 0,05
+
+:::
+
+---
+
+### 2. Cálculo del Estadístico de Prueba
+
+La fórmula utilizada es:
+
+$$z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}$$
+
+Sustituyendo los valores:
+
+$$z = \frac{22 - 25}{\sqrt{45 / 10}} = \frac{-3}{2,1213} = -1,41$$
+
+---
+
+### 3. Representación Gráfica y Valor p
+
+```{r}
+#| label: grafica-z
+#| echo: false
+#| message: false
+#| warning: false
+
+library(ggplot2)
+
+# Parámetros
+z_stat <- -1.41
+alpha <- 0.05
+z_critico <- qnorm(1 - alpha/2)
+
+# Crear datos para la curva normal estándar
+x <- seq(-4, 4, length.out = 1000)
+y <- dnorm(x)
+df <- data.frame(x, y)
+
+# Gráfico
+ggplot(df, aes(x, y)) +
+  geom_line(size = 1) +
+  # Regiones de rechazo
+  geom_area(data = subset(df, x <= -z_critico), fill = "red", alpha = 0.5) +
+  geom_area(data = subset(df, x >= z_critico), fill = "red", alpha = 0.5) +
+  # Estadístico de prueba
+  geom_vline(xintercept = z_stat, linetype = "dashed", color = "blue", size = 1) +
+  annotate("text", x = z_stat, y = 0.2, label = paste("z =", z_stat), color = "blue", vjust = -1) +
+  # Anotaciones
+  annotate("text", x = 0, y = 0.1, label = "Región de\nAceptación (95%)") +
+  annotate("text", x = -3, y = 0.05, label = "Región de\nRechazo", color = "red") +
+  labs(title = "Distribución Normal Estándar",
+       x = "Valores z", y = "Densidad") +
+  theme_minimal()
+```
+
+::: {.callout-note}
+
+**Resultado del Valor p**
+
+El valor p calculado para este ejercicio es 0,1586.Como $p > 0,05$, no hay evidencia suficiente para rechazar la hipótesis nula.
+
+:::
+
+## 4. Conclusión
+
+**No se rechaza $H_0$.**
+
+La evidencia estadística indica que $H_0$ puede ser verdadera; por lo tanto, la media de la concentración de la enzima puede ser igual a 25 con un nivel de confianza del 95%.
+
+---
+
+## Procedimiento para el Cálculo
+
+El objetivo es determinar la probabilidad acumulada inferior para un estadístico de prueba $z$ calculado. Esta lámina muestra el caso específico para un $z = -1,41$.
+
+---
+
+### 1. Lectura en la Tabla Z
+
+Buscamos el valor absoluto del estadístico calculado en la tabla ($|z| = 1,41$).
+
+$$z_0 = 1,4 + 0,01 = 1,41$$
+
+| $z_0$ | 0,00 | **0,01** | ... |
+|:---:|:---:|:---:|:---:|
+| ... | ... | ... | ... |
+| **1,4** | 0,9192 | **0,9207**| ... |
+
+El valor de probabilidad acumulada es $P(z \leq 1,41) = 0,9207$.
+
+---
+
+### 2. Cálculo del Área de Interés (Cola)
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+Dado que buscamos la cola extrema (el "área de interés"), realizamos el siguiente cálculo basándonos en la simetría de la curva normal estándar:
+
+**Área de interés (una cola) = $1 - 0,9207 = 0,0793$**
+
+:::
+
+::: {.column width="40%"}
+
+$$Area = 1 - P(z \leq 1,41)$$
+:::
+:::
+
+---
+
+### 3. Recordando y Concluyendo
+
+
+Al tratarse de un contraste de hipótesis de dos colas con $z = -1,41$, debemos sumar las áreas de ambas colas (izquierda y derecha).
+
+$$Valor~p = 0,0793 \text{ (izq)} + 0,0793 \text{ (der)} = \mathbf{0,1586}$$
+
+**Análisis Gráfico:** El valor p ($0,1586$) es mayor que $\alpha$ ($0,05$), por lo que no rechazamos $H_0$.
+
+---
+
+![](ejercicio1.png)
+
+---
+
+::: {.callout-tip}
+
+## Nota Técnica
+
+El gráfico de la derecha muestra la distribución normal estándar ($N(0,1)$), donde la curva gris es la teórica y la curva negra muestra las regiones de rechazo basadas en $\alpha = 0,05$ ($z_{crítico} = \pm 1,96$). El valor p es mayor que el nivel de significancia, indicando que el resultado no es estadísticamente significativo.
+
+:::
+
+---
+
+## Otro Ejercicio de Ejemplo [9]
+
+Se requiere conocer si hay diferencias en la actividad total del complemento serológico en dos poblaciones (enfermos vs. saludables).
+
+### 1. Datos y Parámetros del Problema
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+**Muestra 1 (Enfermas):**
+* $n_1 = 10$
+* $\bar{x}_1 = 62,6$
+* $s_1 = 33,8$
+
+:::
+
+::: {.column width="50%"}
+
+**Muestra 2 (Saludables):**
+* $n_2 = 20$
+* $\bar{x}_2 = 47,2$
+* $s_2 = 10,1$
+
+:::
+
+:::
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+**Hipótesis:**
+
+* **Nula ($H_0$):** $\mu_1 - \mu_2 = 0$ (No hay diferencia)
+
+* **Alternativa ($H_A$):** $\mu_1 - \mu_2 \neq 0$ (Hay diferencia significativa)
+
+* **Significancia ($\alpha$):** 0,05
+
+:::
+
+---
+
+## 2. Estadístico de Prueba ($t'$)
+
+Al tener varianzas desconocidas y distintas, utilizamos la fórmula del estadístico $t'$ de Welch:
+
+$$t' = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$$
+
+**Sustituyendo los valores:**
+
+$$t' = \frac{(62,6 - 47,2) - 0}{\sqrt{\frac{(33,8)^2}{10} + \frac{(10,1)^2}{20}}} = \frac{15,4}{10,92} = \mathbf{1,41}$$
+
+---
+
+## 3. Representación Gráfica y Región de Decisión
+
+```{r}
+#| label: grafica-t-welch
+#| echo: false
+#| message: false
+#| warning: false
+
+library(ggplot2)
+
+# Configuración del estadístico y valores críticos
+t_stat <- 1.41
+t_critico <- 2.2010 # Basado en los grados de libertad del ejercicio
+alpha <- 0.05
+
+# Generar datos para la distribución t
+df_val <- 12 # Grados de libertad aproximados para este ejemplo
+x <- seq(-4.5, 4.5, length.out = 1000)
+y <- dt(x, df = df_val)
+df_plot <- data.frame(x, y)
+
+# Crear el gráfico
+ggplot(df_plot, aes(x, y)) +
+  geom_line(size = 1) +
+  # Regiones de rechazo
+  geom_area(data = subset(df_plot, x <= -t_critico), fill = "red", alpha = 0.4) +
+  geom_area(data = subset(df_plot, x >= t_critico), fill = "red", alpha = 0.4) +
+  # Estadístico observado
+  geom_vline(xintercept = t_stat, linetype = "dashed", color = "blue", size = 1) +
+  annotate("text", x = t_stat, y = 0.3, label = paste("t' =", t_stat), color = "blue", fontface = "bold") +
+  # Etiquetas de valores críticos
+  annotate("text", x = -t_critico, y = -0.02, label = "-2,2010", size = 3) +
+  annotate("text", x = t_critico, y = -0.02, label = "2,2010", size = 3) +
+  # Texto de regiones
+  annotate("text", x = 0, y = 0.15, label = "Región de\nAceptación", color = "darkgreen") +
+  labs(title = "Distribución t de Student (Grados de Libertad ≈ 12)",
+       subtitle = "Contraste de dos colas con α = 0,05",
+       x = "Estadístico t", y = "Densidad") +
+  theme_minimal()
+```
+
+::: {.callout-important}
+
+**Resultado del Valor p**
+
+El valor p para este contraste es 0,1862. Dado que $p > 0,05$, el resultado no cae en la zona de rechazo.
+
+:::
+
+---
+
+## 4. Conclusión
+
+**No se rechaza $H_0$.**
+
+Existe evidencia estadística para afirmar que la diferencia entre la media de la actividad total del complemento serológico entre ambas poblaciones puede ser igual a cero. En otras palabras, no se encontraron diferencias significativas con un nivel de confianza del 95%.
+
+---
+
+## Resumen del Ejercicio
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Este ejercicio compara la actividad total del complemento serológico en dos poblaciones (enfermos vs. saludables).
+
+| Datos | Muestra 1 (Enfermas) | Muestra 2 (Saludables) |
+|:---|:---:|:---:|
+| Tamaño ($n$) | 10 | 20 |
+| Promedio ($\bar{x}$) | 62,6 | 47,2 |
+| Desviación ($s$) | 33,8 | 10,1 |
+
+* **Hipótesis:** $H_0: \mu_1 - \mu_2 = 0$ vs. $H_A: \mu_1 - \mu_2 \neq 0$
+
+* **Significancia ($\alpha$):** 0,05 (Dos colas, $\alpha/2 = 0,025$)
+
+:::
+
+---
+
+## 1. El Estadístico de Prueba ($t'$)
+
+Utilizamos la prueba t' de Welch para varianzas desconocidas y distintas.
+
+$$t' = \frac{(62,6 - 47,2) - 0}{\sqrt{\frac{(33,8)^2}{10} + \frac{(10,1)^2}{20}}} = \frac{15,4}{10,92} = \mathbf{1,41}$$
+
+
+---
+
+## 2. Determinación de Grados de Libertad (g.l.)
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Cuando las varianzas son distintas, los grados de libertad no se calculan de forma simple ($n_1+n_2-2$), sino mediante la **fórmula de Satterthwaite**, que pondera las varianzas muestrales.
+
+:::
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+La fórmula es compleja:
+
+$$g.l.' = \frac{\left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2}{\frac{(s_1^2/n_1)^2}{n_1 - 1} + \frac{(s_2^2/n_2)^2}{n_2 - 1}}$$
+:::
+
+::: {.column width="40%"}
+
+Sustituyendo los datos del problema, obtenemos:
+
+$$g.l.' = 10,9 \approx \mathbf{11}$$
+:::
+
+:::
+
+**Este valor aproximado de $11$ es el que usaremos para entrar en la tabla t-Student.**
+
+
+---
+
+## 3. Uso de la Tabla t-Student y Decisión
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Para tomar la decisión, buscamos el valor crítico en la tabla t-Student.
+
+**Puntos clave para la búsqueda:**
+
+1.  **Filas (g.l.):** Buscamos la fila correspondiente a **11** grados de libertad calculados.
+
+2.  **Columnas ($\alpha$):** Dado que es un contraste de dos colas con $\alpha=0,05$, buscamos la columna para **0,025** (que es $\alpha/2$ o $1 - \alpha/2$ dependiendo de la tabla).
+
+3.  **Valor Crítico:** La intersección de la fila 11 y la columna 0,025 nos da un valor crítico de **2,2010**.
+
+**Regla de Decisión:**
+
+* Nuestro estadístico calculado es $|t'_{calc}| = 1,41$.
+
+* El valor crítico es $t'_{crit} = 2,2010$.
+
+Como $|1,41| < 2,2010$, el estadístico cae en la **región de aceptación** (no rechazo). El valor $p$ correspondiente es $0,1862$, que es mayor que $\alpha = 0,05$.
+
+:::
+
+---
+
+## 4. Conclusión
+
+**No se rechaza $H_0$.** 
+
+No hay evidencia significativa para afirmar que existe una diferencia en la actividad del complemento entre ambos grupos.
+
+
+---
+
+## Apéndice Visual: Grados de Libertad y Tabla t-Student
+
+::: {style="font-size: 0.45em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+A continuación, se presenta la lámina original que ilustra el cálculo complejo de los grados de libertad ($10,9 \approx 11$) y el procedimiento visual para encontrar el valor crítico de $2,2010$ en la tabla t-Student, marcando las flechas que conectan el cálculo con la fila y la columna correctas.
+
+:::
+
+---
+
+![](ejercicio2.png)
+
+---
+
+## Reflexión final
+
+::: {.callout-tip}
+
+La próxima vez que veas un reporte de laboratorio o un paper epidemiológico, no busques solo el asterisco del valor p. Busca el **Intervalo de Confianza** y pregúntate: *¿Es esta diferencia importante para mi población?*
+
+:::
+
+---
+
+## Bibliografía
+
+![](bibliografia.png)
+
+

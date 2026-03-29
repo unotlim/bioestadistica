@@ -1,0 +1,159 @@
+---
+title: "Probabilidades en Medicina"
+subtitle: "Bioestadística"
+author: "Dr. Milton Urrutia"
+format: 
+  revealjs:
+    self-contained: true
+    theme: sky
+    transition: slide
+    slide-number: true
+    chalkboard: false
+---
+
+# 1. La Incertidumbre en el Diagnóstico
+
+---
+
+## ¿Por qué Probabilidades?
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+La medicina es una ciencia de **incertidumbre** y un arte de **probabilidad**. 
+
+* Un diagnóstico no es una certeza absoluta, sino una **hipótesis** con un grado de confianza.
+
+* Las pruebas diagnósticas (PCR, Imágenes, Laboratorio) no son perfectas; pueden fallar.
+
+* El razonamiento clínico utiliza la probabilidad para decidir si un tratamiento es necesario.
+
+:::
+
+---
+
+# 2. La Tabla de 2x2 (Gold Standard)
+
+---
+
+## El Marco de Referencia
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Para saber si un test funciona, lo comparamos con la "verdad absoluta" o **Gold Standard**.
+
+| Resultado del Test | Enfermo (Realidad +) | Sano (Realidad -) |
+| :--- | :---: | :---: |
+| **Test Positivo (+)** | Verdadero Positivo (VP) | Falso Positivo (FP) |
+| **Test Negativo (-)** | Falso Negativo (FN) | Verdadero Negativo (VN) |
+
+:::
+
+---
+
+## Validez Interna: Sensibilidad y Especificidad
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+Son características propias del test (no cambian según el paciente):
+
+1.  **Sensibilidad (S):** Capacidad del test para detectar a los **enfermos**.
+    * $S = VP / (VP + FN)$
+2.  **Especificidad (E):** Capacidad del test para detectar a los **sanos**.
+    * $E = VN / (VN + FP)$
+
+> **Regla clínica:** Un test muy sensible es útil para **descartar** (si sale negativo, es casi seguro que no tiene la enfermedad).
+
+:::
+
+---
+
+# 3. Probabilidad Post-Test
+
+---
+
+## Valores Predictivos
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+A diferencia de S y E, estos responden la pregunta del paciente: *"Doctor, mi test salió positivo, ¿qué tan seguro es que esté enfermo?"*
+
+* **Valor Predictivo Positivo (VPP):** Probabilidad de tener la enfermedad si el test es **positivo**.
+
+* **Valor Predictivo Negativo (VPN):** Probabilidad de estar sano si el test es **negativo**.
+
+::: {.callout-important}
+
+**El efecto de la Prevalencia**
+
+A diferencia de la Sensibilidad, el VPP **depende de qué tan frecuente es la enfermedad** en la población.
+:::
+
+:::
+---
+
+# 4. Ejercicio Interactivo
+
+---
+
+## Caso: Test de Antígeno en Invierno
+
+
+Imagina un test con **90% de Sensibilidad** y **90% de Especificidad**.
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 0.45em; margin-top: 15px;"}
+
+```{ojs}
+//| echo: false
+viewof prev = Inputs.range([1, 50], {label: "Prevalencia de la enfermedad (%)", step: 1, value: 5})
+
+html`<p style="font-weight: bold; margin-top: 20px;">
+Si la prevalencia es de ${prev}%, y el test sale POSITIVO:
+</p>`
+
+// Cálculo simplificado de VPP (Bayes)
+vpp_calc = (0.9 * (prev/100)) / ((0.9 * (prev/100)) + (0.1 * (1 - (prev/100))))
+
+html`<div style="background: #e5f5f9; padding: 20px; border-radius: 10px; border: 2px solid #2c7fb8; text-align: center;">
+  <span style="font-size: 1.5em; font-weight: bold; color: #2c7fb8;">
+    Tu VPP es: ${(vpp_calc * 100).toFixed(1)}%
+  </span>
+</div>`
+```
+:::
+
+:::
+
+::: {.column width="40%"}
+
+::: {style="font-size: 0.55em; margin-top: 15px; border-left: 1px solid #eee; padding-left: 15px;"}
+
+**Reflexión:**
+
+Mueve el control de prevalencia. Nota cómo, si la enfermedad es rara (1%), un test positivo solo tiene un 8% de probabilidad de ser real.
+
+¡La mayoría de los positivos serían errores (Falsos Positivos)!
+
+:::
+
+:::
+
+:::
+
+## Conclusión para el Futuro Médico
+
+::: {.callout-tip}
+
+El Teorema de Bayes en tu estetoscopio
+
+No pidas exámenes "por si acaso". La probabilidad de que un examen te ayude depende de tu sospecha clínica previa (Probabilidad Pre-test).
+:::
+
+::: {style="font-size: 0.65em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 5px;"}
+
+La medicina trata con personas, no con números, pero los números te ayudan a no cometer errores con las personas.
+
+:::
